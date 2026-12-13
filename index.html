@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCOJ</title>
+<meta name="claude:search" content="QCOJ는 품질관리(QC) 실무용 계산 도구 모음이다. 홈 화면의 여섯 카드에서 공정능력 분석, 관리도, AQL 샘플링 검사, 시그마·DPMO, 측정시스템 분석(Gage R&amp;R), 공식·계수표를 고르면 각 도구의 쓰임새와 읽는 법을 보며 데이터를 붙여넣어 계산한다. 흰 바탕에 초록 강조색의 카드형 대시보드 같은 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e6f1ec);--mut:light-dark(#5b6160,#9db3a9);
+--g:light-dark(#00a862,#1fc77f);--gi:light-dark(#ffffff,#04130b);--mist:light-dark(#eafaf2,#0f2a1e);
+--rule:light-dark(#dfe5e2,#1f3a2e);--bad:light-dark(#d93a3f,#ff6b6f);--field:light-dark(#ffffff,#0b1d15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.fig b{font-family:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;font-weight:500}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+header{border-right:1px solid var(--rule);padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+header .wrap{display:flex;flex-direction:column;gap:22px}
+.col{display:flex;flex-direction:column;min-height:100vh}.col main{flex:1}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}header{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:14px 16px 0}header .wrap{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px}.col{min-height:0}}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:48px;font:600 30px/1 "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.intro{font:500 clamp(21px,2.6vw,28px)/1.3 "Space Grotesk","Noto Sans KR",sans-serif;max-width:34ch;margin:6px 0 26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;gap:4px;padding:22px;border-radius:16px;background:var(--mist);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--g)}
+.card:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.card svg{width:100%;height:86px;margin-bottom:10px}
+.card h3{font-size:23px;margin:0}
+.card .what{margin:0 0 10px}
+.card b.k{font-size:14px;color:var(--g)}
+.card ul{margin:2px 0 0;padding-left:1.1em;color:var(--mut);font-size:15px}
+.card ul li{margin-bottom:2px}
+.card .go{margin-top:auto;padding-top:14px;font-weight:600;color:var(--g)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px;counter-reset:f}
+.flow a{display:block;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;color:var(--ink);text-decoration:none;counter-increment:f}
+.flow a:hover{border-color:var(--g)}
+.flow a b{display:block;font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-weight:500;font-size:18px}
+.flow a b::before{content:counter(f) "단계  ";color:var(--g);font-size:14px}
+.flow span{color:var(--mut);font-size:14px}
+.use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px;background:var(--mist);border-radius:14px;padding:18px 22px;margin:0 0 28px;max-width:1000px}
+@media(max-width:700px){.use{grid-template-columns:minmax(0,1fr)}}
+.use h3{font-size:16px;margin:0 0 6px;color:var(--g)}
+.use ul,.use ol{margin:0;padding-left:1.2em}.use li{margin-bottom:4px}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.six{grid-template-columns:minmax(0,1fr)}}
+.six textarea{min-height:110px;font-family:Inter,"Noto Sans KR",sans-serif;font-size:15px}
+#fb-form{max-width:none;margin-bottom:8px}
+table.cs{min-width:560px}table.cs td{font-size:18px;letter-spacing:.06em;color:var(--g)}table.cs td:first-child,table.cs td.n{font-size:15px;letter-spacing:0;color:var(--ink)}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:14px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+.card dt{color:var(--g);font-weight:600}.card dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:14px;padding:4px 11px;border-radius:99px;background:var(--bg);color:var(--ink)}
+.hc .what{color:var(--mut);margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 24px;font-size:15px;counter-reset:st}
+.steps span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;background:var(--mist);border-radius:99px;counter-increment:st}
+.steps span::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g);color:var(--gi);font-weight:600;font-size:13px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-weight:500}
+.back:hover{color:var(--g)}
+.gr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.gt{position:relative;height:22px;background:var(--mist);border-radius:4px}
+.gt i{position:absolute;inset:0 auto 0 0;background:var(--g);border-radius:4px}
+.gt.bad i{background:var(--bad)}
+.gt s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.45}
+.gr span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+nav a{flex:none;display:flex;align-items:center;padding:10px 14px;color:var(--mut);text-decoration:none;font-weight:500;border-radius:10px;min-height:44px}
+nav a:hover{color:var(--ink);background:var(--mist)}
+nav a[aria-current=page]{color:var(--ink);background:var(--mist);box-shadow:inset 3px 0 0 var(--g)}
+@media(min-width:761px){header nav{flex-direction:column;overflow:visible}}
+@media(max-width:760px){nav a{border-radius:0;padding:12px 14px}nav a[aria-current=page]{background:none;box-shadow:inset 0 -3px 0 var(--g)}}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+section[data-view]{display:none}section[data-view].on{display:block}
+.lede{color:var(--mut);max-width:70ch;margin-bottom:20px}
+.tool{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:14px;font-weight:500}
+label small,.hint{font-weight:400;color:var(--mut);font-size:13px}
+input,select,textarea{font:16px Inter,"Noto Sans KR",sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{font-family:"Space Grotesk",ui-monospace,monospace;min-height:220px;resize:vertical;line-height:1.45}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:500 15px Inter,"Noto Sans KR",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--g)}
+.hero{background:var(--g);color:var(--gi);border-radius:14px;padding:clamp(18px,2.5vw,28px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end}
+.hero .k{font-size:15px;opacity:.9}
+.big{font-size:clamp(44px,7vw,68px);line-height:1}
+.hero .v{font-size:19px;font-weight:600;max-width:44ch}
+.hero.bad{background:var(--bad)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));border-top:1px solid var(--rule);margin:18px 0 6px}
+.fig{padding:10px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.fig span{display:block;font-size:13px;color:var(--mut)}
+.fig b{font-size:22px}
+.fig.hi b{color:var(--g)}
+svg.ch{display:block;width:100%;margin-top:14px;overflow:visible}
+svg text{font:13px Inter,"Noto Sans KR",sans-serif;fill:var(--mut)}
+.cap{font-size:14px;color:var(--mut);margin:6px 0 0}
+.err{color:var(--bad);font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--g);font-weight:600}.ng{color:var(--bad);font-weight:600}
+.viol{list-style:none;padding:0;margin:12px 0 0}
+.viol li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.viol b{color:var(--bad)}
+.ladder{display:grid;gap:6px;margin-top:16px}
+.lr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:14px}
+.lr i{display:block;height:22px;background:var(--mist);border-radius:4px}
+.lr.cur i{background:var(--g)}.lr.cur{font-weight:600}
+.lr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 40px}
+.ref article{border-top:2px solid var(--ink);padding-top:14px}
+.fx{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-size:17px;background:var(--mist);border-radius:8px;padding:10px 14px;margin:6px 0 10px;line-height:1.7}
+.ref ol,.ref ul{padding-left:1.2em;margin:0}.ref li{margin-bottom:4px}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;background:var(--mist);color:var(--g);font-weight:600;margin-left:4px}
+.mt{margin-top:22px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<header><div class="wrap">
+  <a class="logo" href="#home" aria-label="QCOJ 홈"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--g)"/><path d="M9 17.5l5 5 11-11" fill="none" stroke="var(--gi)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 style="font:inherit">QCOJ</h1></a>
+  <nav class="scroll" aria-label="주요 메뉴">
+    <a href="#home">홈</a>
+    <a href="#tools">QC 분석도구</a>
+    <a href="#qc7">QC 7가지 수법</a>
+    <a href="#formulas">계수표 · 공식</a>
+  </nav>
+</div></header>
+<div class="col">
+
+<main>
+<section data-view="home" class="band"><div class="wrap">
+  <p class="intro">QC 업무용 계산과 기법 모음</p>
+  <div class="cards">
+    <a class="card hc" href="#tools">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><path d="M10 14H230M10 72H230" stroke="var(--ink)" stroke-opacity=".45" stroke-dasharray="6 5"/><path d="M10 43H230" stroke="var(--g)" stroke-width="2"/><path d="M14 48L36 36 58 52 80 40 102 46 124 30 146 6 168 44 190 38 212 50 228 40" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="146" cy="6" r="6" fill="var(--bad)"/><g fill="var(--ink)"><circle cx="36" cy="36" r="3"/><circle cx="58" cy="52" r="3"/><circle cx="80" cy="40" r="3"/><circle cx="102" cy="46" r="3"/><circle cx="124" cy="30" r="3"/><circle cx="168" cy="44" r="3"/><circle cx="190" cy="38" r="3"/><circle cx="212" cy="50" r="3"/></g></svg>
+      <h3>QC 분석도구</h3>
+      <p class="what">데이터를 넣으면 바로 계산·판정</p>
+      <div class="chips"><span>공정능력</span><span>관리도</span><span>AQL</span><span>시그마</span><span>Gage R&amp;R</span></div>
+    </a>
+    <a class="card hc" href="#qc7">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><path d="M20 43H178" stroke="var(--ink)" stroke-width="3"/><path d="M60 8L84 43M112 8L136 43M60 78L84 43M112 78L136 43" stroke="var(--ink)" stroke-opacity=".6" stroke-width="2"/><path d="M66 20h-14M74 32h-14M118 20h-14M126 32h-14M66 66h-14M74 54h-14M118 66h-14M126 54h-14" stroke="var(--g)" stroke-width="2"/><rect x="180" y="24" width="48" height="38" rx="6" fill="var(--g)"/></svg>
+      <h3>QC 7가지 수법</h3>
+      <p class="what">문제를 찾고 원인을 좁히는 기본 기법</p>
+      <div class="chips"><span>파레토</span><span>피쉬본</span><span>산점도</span><span>체크시트</span><span>층별</span><span>히스토그램</span><span>관리도</span></div>
+    </a>
+    <a class="card hc" href="#formulas">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><rect x="40" y="6" width="160" height="76" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-opacity=".35"/><rect x="40" y="6" width="160" height="18" rx="6" fill="var(--g)" opacity=".85"/><path d="M40 43H200M40 62H200M80 24V82M120 24V82M160 24V82" stroke="var(--ink)" stroke-opacity=".2"/><text x="60" y="58" text-anchor="middle" style="font:600 16px 'Space Grotesk',sans-serif;fill:var(--ink)">A₂</text><text x="100" y="58" text-anchor="middle" style="font:600 16px 'Space Grotesk',sans-serif;fill:var(--ink)">d₂</text><text x="140" y="58" text-anchor="middle" style="font:600 16px 'Space Grotesk',sans-serif;fill:var(--ink)">D₄</text><text x="180" y="58" text-anchor="middle" style="font:600 16px 'Space Grotesk',sans-serif;fill:var(--ink)">Cpk</text></svg>
+      <h3>계수표 · 공식</h3>
+      <p class="what">필요할 때 찾아보는 기준표</p>
+      <div class="chips"><span>관리도 계수</span><span>Cpk 등급</span><span>판정 규칙</span><span>AQL 전환</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section data-view="tools" class="band"><div class="wrap">
+  <h2>QC 분석도구</h2>
+  <p class="lede">데이터를 붙여넣으면 계산과 판정까지 해 줍니다. 엑셀에서 복사한 값을 그대로 붙여넣으면 됩니다.</p>
+  <div class="cards">
+    <a class="card" href="#capability">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><g fill="var(--bg)" stroke="var(--g)" stroke-opacity=".5"><rect x="70" y="56" width="18" height="24"/><rect x="90" y="34" width="18" height="46"/><rect x="110" y="16" width="18" height="64"/><rect x="130" y="28" width="18" height="52"/><rect x="150" y="52" width="18" height="28"/></g><path d="M52 80C88 78 98 12 120 12S152 78 188 80" fill="none" stroke="var(--g)" stroke-width="3"/><path d="M40 6V82M204 6V82" stroke="var(--bad)" stroke-width="2.5"/><path d="M30 82H214" stroke="var(--ink)" stroke-opacity=".3"/></svg>
+      <h3>공정능력 분석</h3>
+      <p class="what">규격 안에서 공정이 얼마나 여유 있게 만들고 있는지 Cpk 숫자 하나로 보여 줍니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>신규 공정·설비 승인, 고객 PPAP 제출</li><li>고객이 Cpk 보고를 요구할 때</li><li>규격을 바꾸기 전 불량률 예측</li></ul>
+      <dl><dt>넣는 것</dt><dd>측정값, LSL·USL, 부분군 크기</dd><dt>나오는 것</dt><dd>Cp·Cpk·Pp·Ppk, 예상 PPM, 히스토그램</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="#control">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><path d="M10 14H230M10 72H230" stroke="var(--ink)" stroke-opacity=".45" stroke-dasharray="6 5"/><path d="M10 43H230" stroke="var(--g)" stroke-width="2"/><path d="M14 48L36 36 58 52 80 40 102 46 124 30 146 6 168 44 190 38 212 50 228 40" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="146" cy="6" r="6" fill="var(--bad)"/><g fill="var(--ink)"><circle cx="36" cy="36" r="3"/><circle cx="58" cy="52" r="3"/><circle cx="80" cy="40" r="3"/><circle cx="102" cy="46" r="3"/><circle cx="124" cy="30" r="3"/><circle cx="168" cy="44" r="3"/><circle cx="190" cy="38" r="3"/><circle cx="212" cy="50" r="3"/></g></svg>
+      <h3>관리도</h3>
+      <p class="what">공정이 평소와 다르게 움직이는 순간을 시간 순서로 잡아냅니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>매일·매 로트 측정값을 모니터링할 때</li><li>불량은 없는데 값이 흔들리는 느낌일 때</li><li>개선 전후로 공정이 바뀌었는지 확인</li></ul>
+      <dl><dt>넣는 것</dt><dd>측정값, 또는 불량·결점 수</dd><dt>나오는 것</dt><dd>관리한계, 이상 신호 점과 걸린 규칙</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="#aql">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><path d="M58 22L120 6 182 22V74L120 86 58 74Z" fill="var(--bg)" stroke="var(--ink)" stroke-opacity=".35"/><path d="M58 22L120 38 182 22M120 38V86" fill="none" stroke="var(--ink)" stroke-opacity=".35"/><g fill="var(--g)"><rect x="74" y="44" width="10" height="10" rx="2"/><rect x="96" y="56" width="10" height="10" rx="2"/><rect x="138" y="48" width="10" height="10" rx="2"/><rect x="158" y="38" width="10" height="10" rx="2"/></g><rect x="78" y="62" width="10" height="10" rx="2" fill="var(--bad)"/><path d="M196 40h28m-10-10l10 10-10 10" fill="none" stroke="var(--g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>AQL 샘플링 검사</h3>
+      <p class="what">로트에서 몇 개를 뽑아, 불량이 몇 개까지면 합격인지 알려 줍니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>수입검사·출하검사 시료 수 정할 때</li><li>협력사 납품 로트 합격 판정</li><li>검사 기준서에 AQL 넣을 때</li></ul>
+      <dl><dt>넣는 것</dt><dd>로트 크기, 검사수준, 결점 등급별 AQL</dd><dt>나오는 것</dt><dd>시료 수, Ac·Re, 합격·불합격</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="#sigma">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><g fill="var(--g)"><rect x="24" y="8" width="190" height="10" rx="3" opacity=".25"/><rect x="24" y="24" width="150" height="10" rx="3" opacity=".4"/><rect x="24" y="40" width="108" height="10" rx="3" opacity=".6"/><rect x="24" y="56" width="66" height="10" rx="3" opacity=".8"/><rect x="24" y="72" width="26" height="10" rx="3"/></g><text x="220" y="82" text-anchor="end" style="font:600 20px 'Space Grotesk',sans-serif;fill:var(--ink)">6σ</text></svg>
+      <h3>시그마 · DPMO</h3>
+      <p class="what">결점 비율을 시그마 수준으로 바꿔 서로 다른 공정을 같은 잣대로 비교합니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>제품·라인·협력사 품질을 비교할 때</li><li>6시그마 과제 목표를 세울 때</li><li>월간 품질 보고 지표 만들 때</li></ul>
+      <dl><dt>넣는 것</dt><dd>결점수, 검사 단위수, 기회수</dd><dt>나오는 것</dt><dd>DPMO, 시그마 수준, 수율</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="#grr">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><path d="M60 80A60 60 0 0 1 180 80" fill="none" stroke="var(--mist)" stroke-width="0"/><path d="M62 80A58 58 0 0 1 96 27" fill="none" stroke="var(--g)" stroke-width="12"/><path d="M96 27A58 58 0 0 1 150 30" fill="none" stroke="var(--g)" stroke-width="12" opacity=".45"/><path d="M150 30A58 58 0 0 1 178 80" fill="none" stroke="var(--bad)" stroke-width="12" opacity=".75"/><path d="M120 80L92 40" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="80" r="7" fill="var(--ink)"/></svg>
+      <h3>측정시스템 분석 (Gage R&amp;R)</h3>
+      <p class="what">측정기와 측정자가 믿을 만한지, 측정 오차가 얼마나 되는지 확인합니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>새 측정기·지그를 도입할 때</li><li>사람마다 측정값이 다르게 나올 때</li><li>공정능력 분석 전에 측정부터 검증</li></ul>
+      <dl><dt>넣는 것</dt><dd>측정자별 반복 측정값, 공차</dd><dt>나오는 것</dt><dd>%GRR, ndc, EV·AV, 판정</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+  </div>
+  <h2 class="mt" style="margin-top:40px">처음이라면 이 순서로</h2>
+  <p class="lede">공정을 평가할 때 보통 이렇게 진행합니다. 측정을 믿을 수 있어야 관리도가 의미 있고, 공정이 안정돼야 공정능력이 의미 있습니다.</p>
+  <div class="flow">
+    <a href="#grr"><b>측정 검증</b><span>Gage R&amp;R로 %GRR 10% 미만인지</span></a>
+    <a href="#control"><b>안정성 확인</b><span>관리도에 이상 신호가 없는지</span></a>
+    <a href="#capability"><b>능력 평가</b><span>Cpk 1.33 이상인지</span></a>
+    <a href="#aql"><b>로트 판정</b><span>입·출하는 AQL 샘플링으로</span></a>
+  </div>
+</div></section>
+
+<section data-view="qc7" class="band"><div class="wrap">
+  <h2>QC 7가지 수법</h2>
+  <p class="lede">현장 문제 해결의 기본 기법입니다. 보통 아래 순서로 씁니다.</p>
+  <div class="steps"><span>체크시트로 모으기</span><span>파레토로 큰 문제 고르기</span><span>피쉬본으로 원인 찾기</span><span>산점도·층별로 확인</span><span>히스토그램·관리도로 결과 보기</span></div>
+  <div class="cards">
+    <a class="card" href="#checksheet">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><rect x="40" y="6" width="160" height="76" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-opacity=".35"/><path d="M40 25H200M40 44H200M40 63H200M90 6V82" stroke="var(--ink)" stroke-opacity=".2"/><g stroke="var(--g)" stroke-width="2.5"><path d="M100 30v10M106 30v10M112 30v10M118 30v10M96 38l26-6M130 30v10M136 30v10"/><path d="M100 49v10M106 49v10M112 49v10"/><path d="M100 68v10M106 68v10M112 68v10M118 68v10M96 76l26-6"/></g><g fill="var(--ink)" opacity=".5"><rect x="50" y="31" width="30" height="6" rx="2"/><rect x="50" y="50" width="26" height="6" rx="2"/><rect x="50" y="69" width="32" height="6" rx="2"/></g></svg>
+      <h3>체크시트</h3>
+      <p class="what">불량·결점이 언제, 어디서, 몇 번 생기는지 표에 표시하며 모읍니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>현장에서 불량 유형을 집계할 때</li><li>데이터가 아직 없어 모으기부터 할 때</li><li>파레토도의 원재료가 필요할 때</li></ul>
+      <dl><dt>넣는 것</dt><dd>불량 유형, 기간</dd><dt>나오는 것</dt><dd>유형별 발생 횟수 표 (양식 예시)</dd></dl>
+      <span class="go">설명 보기 →</span>
+    </a>
+    <a class="card" href="#pareto">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><g fill="var(--g)"><rect x="40" y="14" width="26" height="68"/><rect x="70" y="40" width="26" height="42"/></g><g fill="var(--g)" opacity=".35"><rect x="100" y="58" width="26" height="24"/><rect x="130" y="66" width="26" height="16"/><rect x="160" y="72" width="26" height="10"/></g><path d="M53 50L83 22 113 12 143 7 173 4" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M36 15H196" stroke="var(--bad)" stroke-dasharray="5 4"/><path d="M34 82H200" stroke="var(--ink)" stroke-opacity=".3"/></svg>
+      <h3>파레토도</h3>
+      <p class="what">불량 항목을 많은 순으로 세워 "중요한 소수"를 찾아냅니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>어떤 불량부터 잡을지 정할 때</li><li>개선 과제 우선순위를 보고할 때</li><li>개선 전후 효과를 비교할 때</li></ul>
+      <dl><dt>넣는 것</dt><dd>항목별 수량</dd><dt>나오는 것</dt><dd>누적 비율 그래프, 중요한 소수</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="#fishbone">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><path d="M20 43H178" stroke="var(--ink)" stroke-width="3"/><path d="M60 8L84 43M112 8L136 43M60 78L84 43M112 78L136 43" stroke="var(--ink)" stroke-opacity=".6" stroke-width="2"/><path d="M66 20h-14M74 32h-14M118 20h-14M126 32h-14M66 66h-14M74 54h-14M118 66h-14M126 54h-14" stroke="var(--g)" stroke-width="2"/><rect x="180" y="24" width="48" height="38" rx="6" fill="var(--g)"/></svg>
+      <h3>특성요인도 (피쉬본)</h3>
+      <p class="what">문제(특성)에 영향을 주는 원인을 6M으로 나눠 물고기 뼈 모양으로 정리합니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>불량 원인 브레인스토밍 회의</li><li>8D·시정조치 보고서의 원인 분석</li><li>원인을 빠짐없이 훑어볼 때</li></ul>
+      <dl><dt>넣는 것</dt><dd>문제, 6M별 원인</dd><dt>나오는 것</dt><dd>특성요인도 그림</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="#scatter">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><path d="M40 6V80H210" fill="none" stroke="var(--ink)" stroke-opacity=".3"/><path d="M48 72L204 12" stroke="var(--g)" stroke-width="2.5"/><g fill="var(--ink)"><circle cx="58" cy="70" r="4"/><circle cx="72" cy="60" r="4"/><circle cx="86" cy="66" r="4"/><circle cx="102" cy="52" r="4"/><circle cx="118" cy="50" r="4"/><circle cx="132" cy="38" r="4"/><circle cx="148" cy="42" r="4"/><circle cx="164" cy="28" r="4"/><circle cx="180" cy="26" r="4"/><circle cx="196" cy="14" r="4"/></g></svg>
+      <h3>산점도</h3>
+      <p class="what">두 변수 사이에 관계가 있는지 점으로 찍어 상관계수로 봅니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>온도·압력 같은 조건이 품질에 영향을 주는지</li><li>측정기 두 대의 값이 일치하는지</li><li>원인 후보를 데이터로 검증할 때</li></ul>
+      <dl><dt>넣는 것</dt><dd>X·Y 값 쌍</dd><dt>나오는 것</dt><dd>상관계수 r, R², 회귀식</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="#capability">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><g fill="var(--g)"><rect x="50" y="64" width="22" height="18" opacity=".45"/><rect x="74" y="44" width="22" height="38" opacity=".7"/><rect x="98" y="14" width="22" height="68"/><rect x="122" y="22" width="22" height="60"/><rect x="146" y="48" width="22" height="34" opacity=".7"/><rect x="170" y="68" width="22" height="14" opacity=".45"/></g><path d="M40 82H204" stroke="var(--ink)" stroke-opacity=".3"/></svg>
+      <h3>히스토그램</h3>
+      <p class="what">측정값의 분포 모양과 규격 대비 위치를 한눈에 봅니다. 공정능력 도구에서 그려집니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>분포가 치우치거나 봉우리가 둘인지</li><li>규격을 벗어나는 쪽이 어디인지</li><li>공정능력을 숫자로도 볼 때</li></ul>
+      <dl><dt>넣는 것</dt><dd>측정값, 규격</dd><dt>나오는 것</dt><dd>분포 그림, 공정능력 지수</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="#stratify">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><g fill="var(--g)" opacity=".4"><rect x="40" y="46" width="18" height="36"/><rect x="100" y="40" width="18" height="42"/><rect x="160" y="50" width="18" height="32"/></g><g fill="var(--g)"><rect x="60" y="40" width="18" height="42"/><rect x="180" y="44" width="18" height="38"/></g><rect x="120" y="8" width="18" height="74" fill="var(--bad)"/><path d="M34 82H206" stroke="var(--ink)" stroke-opacity=".3"/></svg>
+      <h3>층별</h3>
+      <p class="what">데이터를 라인·교대·작업자·자재별로 나눠 차이가 나는 곳을 찾습니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>전체로는 안 보이던 원인을 찾을 때</li><li>특정 라인·시간대만 나쁜지 확인</li><li>다른 수법과 함께 쓸 때</li></ul>
+      <dl><dt>넣는 것</dt><dd>나눌 기준 (라인·교대 등)</dd><dt>나오는 것</dt><dd>층별 비교 (예시)</dd></dl>
+      <span class="go">설명 보기 →</span>
+    </a>
+    <a class="card" href="#control">
+      <svg viewBox="0 0 240 86" aria-hidden="true"><path d="M10 14H230M10 72H230" stroke="var(--ink)" stroke-opacity=".45" stroke-dasharray="6 5"/><path d="M10 43H230" stroke="var(--g)" stroke-width="2"/><path d="M14 48L36 36 58 52 80 40 102 46 124 30 146 6 168 44 190 38 212 50 228 40" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="146" cy="6" r="6" fill="var(--bad)"/><g fill="var(--ink)"><circle cx="36" cy="36" r="3"/><circle cx="58" cy="52" r="3"/><circle cx="80" cy="40" r="3"/><circle cx="102" cy="46" r="3"/><circle cx="124" cy="30" r="3"/><circle cx="168" cy="44" r="3"/><circle cx="190" cy="38" r="3"/><circle cx="212" cy="50" r="3"/></g></svg>
+      <h3>관리도</h3>
+      <p class="what">공정이 평소와 다르게 움직이는 순간을 시간 순서로 잡아냅니다.</p>
+      <b class="k">이럴 때</b>
+      <ul><li>매일 측정값을 모니터링할 때</li><li>개선 효과가 유지되는지 볼 때</li><li>이상 원인이 생긴 시점을 찾을 때</li></ul>
+      <dl><dt>넣는 것</dt><dd>측정값 또는 불량 수</dd><dt>나오는 것</dt><dd>관리도, 이상 신호</dd></dl>
+      <span class="go">열기 →</span>
+    </a>
+  </div>
+</div></section>
+
+
+<section data-view="capability" class="band"><div class="wrap">
+  <a class="back" href="#tools">← QC 분석도구</a>
+  <h2>공정능력 분석</h2>
+  <p class="lede">측정값과 규격을 넣으면 Cp·Cpk(군내)와 Pp·Ppk(전체), 예상 불량률을 계산합니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>신규 공정·설비 승인, 고객 PPAP 제출 자료</li><li>"이 공정, 규격 안에서 충분히 여유 있나?"를 숫자로 답해야 할 때</li><li>규격 변경이나 공차 조정 전에 예상 불량률을 볼 때</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>측정값을 붙여넣으세요. 최소 30개, 가능하면 100개 이상이 좋습니다.</li><li>LSL·USL을 넣으면 Cpk가 바로 나옵니다. <b>1.33 이상이면 양호</b>, 1.0 미만이면 불량이 나오고 있다는 뜻입니다.</li><li>Cp는 높은데 Cpk가 낮으면 산포가 아니라 <b>중심이 치우친 것</b>입니다. 평균을 목표값으로 옮기세요.</li></ol></div></div>
+  <div class="tool">
+    <form id="cap-form" autocomplete="off">
+      <label>측정 데이터 <small>공백·쉼표·줄바꿈 구분, 엑셀에서 그대로 붙여넣기</small>
+        <textarea id="cap-data" spellcheck="false"></textarea></label>
+      <p class="hint" id="cap-ex">예시 데이터가 들어 있어요. 내 데이터를 붙여넣으면 바뀝니다.</p>
+      <div class="row">
+        <label>LSL<input id="cap-lsl" inputmode="decimal"></label>
+        <label>USL<input id="cap-usl" inputmode="decimal"></label>
+        <label>목표값<input id="cap-tgt" inputmode="decimal" placeholder="선택"></label>
+      </div>
+      <label>부분군 크기 <small>1이면 이동범위(MR̄/1.128)로 군내 σ 추정</small>
+        <select id="cap-n"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+      <div class="btns"><button type="button" id="cap-sample">예시 데이터</button><button type="button" id="cap-clear">비우기</button></div>
+    </form>
+    <div>
+      <div class="hero" id="cap-hero"></div>
+      <div class="figs" id="cap-figs"></div>
+      <svg class="ch" id="cap-hist" role="img" aria-label="히스토그램과 정규분포 곡선"></svg>
+      <p class="cap" id="cap-note"></p>
+    </div>
+  </div>
+</div></section>
+
+<section data-view="control" class="band"><div class="wrap">
+  <a class="back" href="#tools">← QC 분석도구</a>
+  <h2>관리도</h2>
+  <p class="lede">관리한계를 계산하고 이상 판정 규칙(Nelson / KS Q ISO 7870-2)에 걸린 점을 표시합니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>치수·무게처럼 <b>재는 값</b>: 한 번에 여러 개 재면 X̄-R, 하나씩 재면 I-MR</li><li><b>불량품 개수</b>를 셀 때: 검사수가 바뀌면 p, 일정하면 np</li><li><b>흠·기포 같은 결점 수</b>를 셀 때: 단위가 같으면 c, 다르면 u</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>데이터에 맞는 관리도를 고르고 붙여넣으세요. 부분군 20–25개 이상이 좋습니다.</li><li>빨간 점이 <b>이상 신호</b>입니다. 아래 목록에서 어떤 규칙에 걸렸는지 확인하세요.</li><li>이상 신호가 난 시점의 4M(사람·설비·자재·방법) 변화를 찾아 기록하세요. 한계선 안에 있어도 규칙에 걸리면 조사 대상입니다.</li></ol></div></div>
+  <div class="tool">
+    <form id="cc-form" autocomplete="off">
+      <label>관리도 종류
+        <select id="cc-type">
+          <option value="xr">X̄-R (평균-범위)</option>
+          <option value="xs">X̄-s (평균-표준편차)</option>
+          <option value="imr">I-MR (개별값-이동범위)</option>
+          <option value="p">p (불량률)</option>
+          <option value="np">np (불량개수)</option>
+          <option value="c">c (결점수)</option>
+          <option value="u">u (단위당 결점수)</option>
+        </select></label>
+      <label>데이터 <small id="cc-hint"></small>
+        <textarea id="cc-data" spellcheck="false"></textarea></label>
+      <p class="hint">예시 데이터가 들어 있어요. 종류마다 따로 저장됩니다.</p>
+      <div class="btns"><button type="button" id="cc-sample">예시 데이터</button><button type="button" id="cc-clear">비우기</button></div>
+    </form>
+    <div>
+      <div class="hero" id="cc-hero"></div>
+      <div class="figs" id="cc-figs"></div>
+      <svg class="ch" id="cc-main" role="img" aria-label="관리도"></svg>
+      <svg class="ch" id="cc-sub" role="img" aria-label="보조 관리도"></svg>
+      <ul class="viol" id="cc-viol"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section data-view="aql" class="band"><div class="wrap">
+  <a class="back" href="#tools">← QC 분석도구</a>
+  <h2>AQL 샘플링 검사</h2>
+  <p class="lede">KS Q ISO 2859-1 (ANSI/ASQ Z1.4 동일 체계) 보통검사 1회 샘플링. 로트 크기와 검사수준으로 시료문자를 찾고, 결점 등급별 합격판정개수를 계산합니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>수입검사·출하검사에서 <b>몇 개를 뽑아 볼지</b> 정할 때</li><li>협력사 납품 로트를 받을지 돌려보낼지 판정할 때</li><li>검사 기준서·검사 성적서에 샘플링 기준을 적을 때</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>로트 크기를 넣고 검사수준은 특별한 이유가 없으면 <b>II</b>로 두세요.</li><li>결점 등급별 AQL은 고객 계약·도면·사내 기준을 따릅니다. (예: 중결점 1.0, 경결점 2.5)</li><li>표시된 시료 수만큼 무작위로 뽑아 검사하고, 불량 수가 <b>Ac 이하면 합격, Re 이상이면 불합격</b>입니다.</li></ol></div></div>
+  <div class="tool">
+    <form id="aql-form" autocomplete="off">
+      <div class="row2">
+        <label>로트 크기<input id="aql-lot" inputmode="numeric"></label>
+        <label>검사수준
+          <select id="aql-level"><option>I</option><option selected>II</option><option>III</option><option>S-1</option><option>S-2</option><option>S-3</option><option>S-4</option></select></label>
+      </div>
+      <div id="aql-rows"></div>
+      <p class="hint">발견 불량수를 넣으면 합격·불합격을 판정합니다.</p>
+    </form>
+    <div>
+      <div class="hero" id="aql-hero"></div>
+      <div class="scroll mt"><table class="stack" id="aql-table"></table></div>
+      <p class="cap">화살표(↓↑) 칸은 표의 규칙대로 아래·위의 첫 샘플링 방식을 적용해 시료크기가 바뀝니다. 시료크기가 로트 크기 이상이면 전수검사합니다. AQL 10 초과는 100단위당 결점수 기준입니다. 공식 판정 전에는 표준 원문 표 2-A와 대조하세요.</p>
+    </div>
+  </div>
+</div></section>
+
+<section data-view="sigma" class="band"><div class="wrap">
+  <a class="back" href="#tools">← QC 분석도구</a>
+  <h2>시그마 수준 · DPMO</h2>
+  <p class="lede">결점수와 기회수로 DPMO와 시그마 수준(장기 1.5σ 이동 반영)을 구하고, 반대로 목표 시그마 수준의 허용 DPMO를 계산합니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>복잡도가 다른 제품·라인·협력사의 품질을 <b>같은 잣대로</b> 비교할 때</li><li>6시그마 과제의 현재 수준과 목표를 정할 때</li><li>월간 품질 보고에 DPMO·시그마 지표를 넣을 때</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>결점수, 검사한 단위수, 단위당 결점이 생길 수 있는 곳(기회수)을 넣으세요.</li><li>시그마 수준이 높을수록 좋습니다. <b>3σ ≈ 66,807 DPMO, 4σ ≈ 6,210, 6σ = 3.4</b>.</li><li>기회수를 부풀리면 시그마가 좋아 보이니, 비교할 때는 같은 기준으로 세세요.</li></ol></div></div>
+  <div class="tool">
+    <form id="sg-form" autocomplete="off">
+      <label>발견 결점수<input id="sg-def" inputmode="numeric"></label>
+      <label>검사 단위수<input id="sg-units" inputmode="numeric"></label>
+      <label>단위당 결점 기회수<input id="sg-opp" inputmode="numeric"></label>
+      <label class="mt">시그마 수준 → DPMO <small>목표 수준 입력</small><input id="sg-level" inputmode="decimal"></label>
+      <p class="hint" id="sg-rev"></p>
+    </form>
+    <div>
+      <div class="hero" id="sg-hero"></div>
+      <div class="figs" id="sg-figs"></div>
+      <div class="ladder" id="sg-ladder"></div>
+      <p class="cap">막대 길이는 DPMO의 로그 눈금입니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section data-view="grr" class="band"><div class="wrap">
+  <a class="back" href="#tools">← QC 분석도구</a>
+  <h2>측정시스템 분석 (Gage R&amp;R)</h2>
+  <p class="lede">AIAG MSA 평균-범위법. 측정자별로 같은 부품을 반복 측정한 값으로 반복성(EV), 재현성(AV), %GRR, ndc를 계산합니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>새 측정기·지그·검사 방법을 도입할 때</li><li>측정자마다, 할 때마다 값이 다르게 나온다는 의심이 들 때</li><li>공정능력·관리도 분석 전에 <b>측정값부터 믿을 수 있는지</b> 확인할 때</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>부품 10개를 측정자 2–3명이 순서를 섞어 2–3회씩 측정하세요. 측정자는 어떤 부품인지 모르게 하는 게 좋습니다.</li><li>측정자별로 묶어서 붙여넣으세요. 한 줄 = 부품 하나(반복 측정값), 측정자 사이는 빈 줄 하나.</li><li><b>%GRR 10% 미만 양호, 10–30% 조건부, 30% 초과 불가.</b> EV가 크면 측정기 문제, AV가 크면 측정자 간 방법 차이입니다.</li></ol></div></div>
+  <div class="tool">
+    <form id="grr-form" autocomplete="off">
+      <label>측정 데이터 <small>측정자 A 블록, 빈 줄, 측정자 B 블록 …</small>
+        <textarea id="grr-data" spellcheck="false" style="min-height:300px"></textarea></label>
+      <p class="hint">예시 데이터가 들어 있어요 (측정자 3명 × 부품 10개 × 3회).</p>
+      <label>공차 (USL − LSL) <small>선택. 넣으면 %공차도 계산</small><input id="grr-tol" inputmode="decimal"></label>
+      <div class="btns"><button type="button" id="grr-sample">예시 데이터</button><button type="button" id="grr-clear">비우기</button></div>
+    </form>
+    <div>
+      <div class="hero" id="grr-hero"></div>
+      <div class="figs" id="grr-figs"></div>
+      <div id="grr-bars"></div>
+      <p class="cap">세로선은 10%와 30% 기준입니다. 막대는 총변동(TV) 대비 비율입니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section data-view="pareto" class="band"><div class="wrap">
+  <a class="back" href="#qc7">← QC 7가지 수법</a>
+  <h2>파레토도</h2>
+  <p class="lede">불량 항목을 많은 순서로 세우고 누적 비율을 그어, 전체의 80%를 차지하는 소수 항목을 찾습니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>불량 종류가 여럿일 때 <b>어떤 것부터 잡을지</b> 정할 때</li><li>개선 과제 우선순위를 보고할 때</li><li>개선 전후 파레토를 나란히 놓고 효과를 보여 줄 때</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>한 줄에 "항목 수량"으로 넣으세요. 체크시트 집계를 그대로 옮기면 됩니다.</li><li>초록 막대가 누적 80%까지의 <b>중요한 소수</b>입니다. 여기부터 개선하세요.</li><li>"기타"는 항상 맨 뒤에 둡니다. 기타가 너무 크면 항목을 더 쪼개세요.</li></ol></div></div>
+  <div class="tool">
+    <form id="pa-form" autocomplete="off">
+      <label>항목과 수량 <small>한 줄에 "항목 수량"</small><textarea id="pa-data" spellcheck="false"></textarea></label>
+      <p class="hint">예시 데이터가 들어 있어요.</p>
+      <div class="btns"><button type="button" id="pa-sample">예시 데이터</button><button type="button" id="pa-clear">비우기</button></div>
+    </form>
+    <div>
+      <div class="hero" id="pa-hero"></div>
+      <svg class="ch" id="pa-svg" role="img" aria-label="파레토도"></svg>
+      <div class="scroll mt"><table class="stack" id="pa-table"></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section data-view="fishbone" class="band"><div class="wrap">
+  <a class="back" href="#qc7">← QC 7가지 수법</a>
+  <h2>특성요인도 (피쉬본)</h2>
+  <p class="lede">머리에 문제(특성)를 쓰고, 뼈마다 6M 범주의 원인을 적어 원인을 빠짐없이 정리합니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>불량 원인 브레인스토밍 회의</li><li>8D·시정조치 보고서의 근본 원인 분석</li><li>한 가지 원인에 꽂히지 않고 전체를 훑어볼 때</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>머리에는 "무엇이 어떻게 나쁜지"를 구체적으로 쓰세요. (예: 외관 스크래치 불량 증가)</li><li>각 범주 칸에 원인을 한 줄에 하나씩 적으면 그림이 바로 그려집니다.</li><li>"왜?"를 반복해 더 깊은 원인을 찾고, 유력한 원인은 산점도·층별로 데이터 검증하세요.</li></ol></div></div>
+  <form id="fb-form" autocomplete="off">
+    <label>문제 (특성)<input id="fb-head"></label>
+    <div class="six"><label>사람 (Man)<textarea id="fb-0" spellcheck="false" rows="4"></textarea></label><label>기계 (Machine)<textarea id="fb-1" spellcheck="false" rows="4"></textarea></label><label>재료 (Material)<textarea id="fb-2" spellcheck="false" rows="4"></textarea></label><label>방법 (Method)<textarea id="fb-3" spellcheck="false" rows="4"></textarea></label><label>측정 (Measurement)<textarea id="fb-4" spellcheck="false" rows="4"></textarea></label><label>환경 (Environment)<textarea id="fb-5" spellcheck="false" rows="4"></textarea></label></div>
+    <div class="btns"><button type="button" id="fb-sample">예시 데이터</button><button type="button" id="fb-clear">비우기</button><span class="hint" style="align-self:center">예시 데이터가 들어 있어요.</span></div>
+  </form>
+  <div class="scroll mt"><svg id="fb-svg" role="img" aria-label="특성요인도" style="display:block"></svg></div>
+</div></section>
+
+<section data-view="scatter" class="band"><div class="wrap">
+  <a class="back" href="#qc7">← QC 7가지 수법</a>
+  <h2>산점도</h2>
+  <p class="lede">두 변수를 점으로 찍고 상관계수 r과 회귀식을 계산합니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>공정 조건(온도·압력·시간)이 품질 특성에 영향을 주는지 볼 때</li><li>측정기 두 대, 측정자 두 명의 값이 같이 움직이는지 볼 때</li><li>특성요인도에서 나온 원인 후보를 데이터로 확인할 때</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>한 줄에 "X값 Y값"으로 넣으세요. X는 원인, Y는 결과 쪽입니다.</li><li>r이 +1에 가까우면 같이 증가, −1에 가까우면 반대로 움직입니다. <b>|r| 0.7 이상이면 강한 상관</b>.</li><li>상관이 있다고 원인이라는 뜻은 아닙니다. 층별이나 실험으로 확인하세요.</li></ol></div></div>
+  <div class="tool">
+    <form id="sc-form" autocomplete="off">
+      <div class="row2"><label>X 이름<input id="sc-xn"></label><label>Y 이름<input id="sc-yn"></label></div>
+      <label>데이터 <small>한 줄에 "X Y"</small><textarea id="sc-data" spellcheck="false"></textarea></label>
+      <p class="hint">예시 데이터가 들어 있어요.</p>
+      <div class="btns"><button type="button" id="sc-sample">예시 데이터</button><button type="button" id="sc-clear">비우기</button></div>
+    </form>
+    <div>
+      <div class="hero" id="sc-hero"></div>
+      <div class="figs" id="sc-figs"></div>
+      <svg class="ch" id="sc-svg" role="img" aria-label="산점도"></svg>
+    </div>
+  </div>
+</div></section>
+
+<section data-view="checksheet" class="band"><div class="wrap">
+  <a class="back" href="#qc7">← QC 7가지 수법</a>
+  <h2>체크시트</h2>
+  <p class="lede">미리 만든 표에 발생할 때마다 표시해, 데이터를 빠르고 빠짐없이 모으는 양식입니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>현장에서 불량 유형·발생 위치를 집계할 때</li><li>"얼마나 자주?"에 답할 데이터가 아직 없을 때</li><li>파레토도·층별에 쓸 데이터를 모을 때</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>무엇을(불량 유형), 언제(날짜·교대), 누가 셀지 먼저 정하세요.</li><li>발생할 때마다 바로 표시합니다. 나중에 기억으로 채우면 데이터가 틀어집니다.</li><li>합계를 내서 파레토도로 옮기면 우선순위가 보입니다.</li></ol></div></div>
+  <h3>예시: 외관 불량 집계 (한 주)</h3>
+  <div class="scroll"><table class="cs">
+    <thead><tr><th>불량 유형</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="n">합계</th></tr></thead>
+    <tbody>
+      <tr><td>스크래치</td><td>正正</td><td>正下</td><td>正正</td><td>正</td><td>正丁</td><td class="n">48</td></tr>
+      <tr><td>치수 불량</td><td>正</td><td>正丁</td><td>下</td><td>正</td><td>正</td><td class="n">31</td></tr>
+      <tr><td>이물</td><td>下</td><td>丁</td><td>正</td><td>下</td><td>一</td><td class="n">17</td></tr>
+      <tr><td>버(Burr)</td><td>一</td><td>丁</td><td>一</td><td>丁</td><td>下</td><td class="n">9</td></tr>
+      <tr><td>변색</td><td></td><td>一</td><td>丁</td><td>一</td><td>丁</td><td class="n">6</td></tr>
+    </tbody></table></div>
+  <p class="cap">예시 값입니다. 표의 칸 값은 正(5) 표기의 일부만 보여 줍니다. 합계 숫자는 파레토도 예시와 같습니다.</p>
+</div></section>
+
+<section data-view="stratify" class="band"><div class="wrap">
+  <a class="back" href="#qc7">← QC 7가지 수법</a>
+  <h2>층별</h2>
+  <p class="lede">섞여 있는 데이터를 공통 특성(라인·교대·작업자·설비·자재 로트)별로 나눠, 차이가 나는 층을 찾는 방법입니다.</p>
+  <div class="use"><div><h3>이럴 때 쓰세요</h3><ul><li>전체 불량률은 평범한데 원인이 잘 안 보일 때</li><li>특정 라인·시간대·자재만 나쁜지 의심될 때</li><li>히스토그램 봉우리가 두 개일 때 (두 집단이 섞임)</li></ul></div><div><h3>이렇게 읽으세요</h3><ol><li>나눌 기준을 정하세요. 4M(사람·기계·재료·방법)과 시간이 기본입니다.</li><li>층별로 불량률, 평균, 히스토그램을 나란히 비교합니다.</li><li>차이가 큰 층이 보이면 그 층만 따로 특성요인도·산점도로 파고드세요.</li></ol></div></div>
+  <h3>예시: 불량률을 라인 × 교대로 나누면</h3>
+  <div class="ladder" style="max-width:760px">
+    <div class="lr"><span>전체</span><i style="width:30%"></i><span>2.4%</span></div>
+    <div class="lr"><span>A라인 주간</span><i style="width:21%"></i><span>1.7%</span></div>
+    <div class="lr"><span>A라인 야간</span><i style="width:24%"></i><span>1.9%</span></div>
+    <div class="lr"><span>B라인 주간</span><i style="width:25%"></i><span>2.0%</span></div>
+    <div class="lr cur"><span>B라인 야간</span><i style="width:65%;background:var(--bad)"></i><span>5.2%</span></div>
+    <div class="lr"><span>C라인 주간</span><i style="width:20%"></i><span>1.6%</span></div>
+    <div class="lr"><span>C라인 야간</span><i style="width:23%"></i><span>1.8%</span></div>
+  </div>
+  <p class="cap">예시 값입니다. 전체 2.4%로는 평범해 보여도, 층별하면 B라인 야간만 튀는 것이 보입니다.</p>
+</div></section>
+
+<section data-view="formulas" class="band"><div class="wrap">
+  <h2>계수표 · 공식</h2>
+  <p class="lede">자주 찾는 품질 공식과 판정 기준을 한곳에 모았습니다.</p>
+  <div class="ref">
+    <article>
+      <h3>공정능력지수</h3>
+      <div class="fx">Cp = (USL − LSL) / 6σ̂<sub>군내</sub><br>Cpk = min(USL − x̄, x̄ − LSL) / 3σ̂<sub>군내</sub><br>Pp, Ppk = 위 식에서 σ̂ 대신 전체 표준편차 s<br>Cpm = (USL − LSL) / 6√(s² + (x̄ − T)²)</div>
+      <p>σ̂<sub>군내</sub> = R̄ / d₂ (부분군), MR̄ / 1.128 (개별값). Cp·Cpk는 공정이 관리 상태이고 분포가 정규에 가까울 때만 의미가 있습니다. 한쪽 규격만 있으면 Cpu = (USL − x̄)/3σ̂ 또는 Cpl = (x̄ − LSL)/3σ̂.</p>
+    </article>
+    <article>
+      <h3>공정능력 등급</h3>
+      <table class="stack"><thead><tr><th>등급</th><th>Cpk</th><th>판정</th><th class="n">양측 불량 (중심 일치)</th></tr></thead><tbody id="grade-body"></tbody></table>
+      <p class="cap">AIAG PPAP 초기공정 연구는 Ppk ≥ 1.67 합격, 1.33–1.67 조건부, 1.33 미만 불합격으로 봅니다.</p>
+    </article>
+    <article>
+      <h3>관리한계</h3>
+      <table class="stack"><thead><tr><th>관리도</th><th>중심선</th><th>UCL / LCL</th></tr></thead><tbody>
+        <tr><td>X̄ (R)</td><td>x̄̄</td><td>x̄̄ ± A₂R̄</td></tr>
+        <tr><td>R</td><td>R̄</td><td>D₄R̄ / D₃R̄</td></tr>
+        <tr><td>X̄ (s)</td><td>x̄̄</td><td>x̄̄ ± A₃s̄</td></tr>
+        <tr><td>s</td><td>s̄</td><td>B₄s̄ / B₃s̄</td></tr>
+        <tr><td>I</td><td>x̄</td><td>x̄ ± 2.66 MR̄</td></tr>
+        <tr><td>MR</td><td>MR̄</td><td>3.267 MR̄ / 0</td></tr>
+        <tr><td>p</td><td>p̄ = Σd / Σn</td><td>p̄ ± 3√(p̄(1 − p̄) / nᵢ)</td></tr>
+        <tr><td>np</td><td>np̄</td><td>np̄ ± 3√(np̄(1 − p̄))</td></tr>
+        <tr><td>c</td><td>c̄</td><td>c̄ ± 3√c̄</td></tr>
+        <tr><td>u</td><td>ū = Σc / Σn</td><td>ū ± 3√(ū / nᵢ)</td></tr>
+      </tbody></table>
+      <p class="cap">LCL이 음수면 0으로 둡니다.</p>
+    </article>
+    <article>
+      <h3>이상 판정 규칙 (Nelson)</h3>
+      <ol>
+        <li>1점이 3σ 관리한계 밖</li>
+        <li>연속 9점이 중심선 한쪽</li>
+        <li>연속 6점이 계속 증가 또는 감소</li>
+        <li>연속 14점이 번갈아 증감</li>
+        <li>연속 3점 중 2점이 같은 쪽 2σ 밖</li>
+        <li>연속 5점 중 4점이 같은 쪽 1σ 밖</li>
+        <li>연속 15점이 ±1σ 안 (층별 의심)</li>
+        <li>연속 8점이 ±1σ 밖 (양쪽)</li>
+      </ol>
+      <p class="cap mt">이 도구는 계량형 주 관리도에 1–8, 계수형에 1–4, R·s·MR 관리도에 1을 적용합니다.</p>
+    </article>
+    <article>
+      <h3>관리도 계수표</h3>
+      <div class="scroll"><table id="const-table"></table></div>
+    </article>
+    <article>
+      <h3>AQL 검사 엄격도 전환 (KS Q ISO 2859-1)</h3>
+      <ul>
+        <li><b>보통 → 까다로운:</b> 연속 5로트 이내에서 2로트 불합격</li>
+        <li><b>까다로운 → 보통:</b> 연속 5로트 합격</li>
+        <li><b>보통 → 수월한:</b> 전환점수 30 이상, 생산 안정, 책임 부서 승인</li>
+        <li><b>수월한 → 보통:</b> 1로트 불합격, 생산 불규칙, 기타 사유</li>
+        <li><b>검사 중지:</b> 까다로운 검사에서 불합격 누적 5로트</li>
+      </ul>
+      <p class="cap mt">일반검사수준 II가 기본, I은 판별력 낮음, III은 높음. 특별검사수준 S-1–S-4는 파괴검사처럼 시료를 줄여야 할 때 씁니다.</p>
+    </article>
+    <article>
+      <h3>측정시스템 분석 (Gage R&amp;R)</h3>
+      <div class="fx">%GRR = 100 × σ<sub>GRR</sub> / σ<sub>총</sub><br>%공차 = 100 × 6σ<sub>GRR</sub> / (USL − LSL)<br>ndc = 1.41 × σ<sub>부품</sub> / σ<sub>GRR</sub></div>
+      <p>평균-범위법: EV = R̄̄·K₁, AV = √((X̄<sub>diff</sub>·K₂)² − EV²/(n·r)), PV = R<sub>p</sub>·K₃, TV = √(GRR² + PV²).</p>
+      <p>AIAG MSA 기준: %GRR 10% 미만 허용, 10–30% 용도·비용에 따라 조건부, 30% 초과 불가. 구별 범주 수(ndc)는 5 이상.</p>
+    </article>
+    <article>
+      <h3>시그마 · DPMO</h3>
+      <div class="fx">DPU = D / U<br>DPO = D / (U × O)<br>DPMO = DPO × 10⁶<br>시그마 수준 = Z(1 − DPO) + 1.5<br>RTY ≈ e<sup>−DPU</sup> (포아송 근사)</div>
+      <p>D 결점수, U 단위수, O 단위당 기회수. 1.5는 장기 공정 평균 이동을 반영한 관례값입니다.</p>
+    </article>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">계산 결과는 참고용입니다. 공식 보고서에는 사내 표준과 원문 표준을 함께 확인하세요.</div></footer>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='qc-toolkit-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nums=s=>(String(s).match(/[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/gi)||[]).map(Number);
+const rowsOf=s=>String(s).split(/\n/).map(nums).filter(r=>r.length);
+const sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(sum(a.map(v=>(v-m)**2))/(a.length-1))};
+const num=v=>{const t=String(v??'').trim();return t===''?NaN:Number(t)};
+const fx=(v,d=3)=>Number.isFinite(v)?v.toFixed(d):'—';
+const fi=v=>Number.isFinite(v)?Math.round(v).toLocaleString('ko-KR'):'—';
+const fppm=v=>!Number.isFinite(v)?'—':v===0?'0':v<0.01?v.toExponential(1):v<10?v.toFixed(2):fi(v);
+const dig=a=>{const f=a.filter(Number.isFinite).map(v=>{const s=String(v);const i=s.indexOf('.');return i<0?0:s.length-i-1});return Math.min(6,Math.max(0,...f))};
+
+/* 정규분포 */
+const erfc=x=>{const z=Math.abs(x),t=1/(1+.5*z);const r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?r:2-r};
+const Phi=x=>.5*erfc(-x/Math.SQRT2),Qt=x=>.5*erfc(x/Math.SQRT2);
+const pdf=(v,m,s)=>Math.exp(-(((v-m)/s)**2)/2)/(s*Math.sqrt(2*Math.PI));
+const invN=p=>{const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374645958492210,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416],pl=.02425;let q,r;
+ if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+ if(p<=1-pl){q=p-.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+ q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)};
+
+/* 관리도 계수 */
+const CN=['n','A2','d2','D3','D4','A3','c4','B3','B4'];
+const CT=[[2,1.880,1.128,0,3.267,2.659,.7979,0,3.267],[3,1.023,1.693,0,2.574,1.954,.8862,0,2.568],[4,.729,2.059,0,2.282,1.628,.9213,0,2.266],[5,.577,2.326,0,2.114,1.427,.9400,0,2.089],[6,.483,2.534,0,2.004,1.287,.9515,.030,1.970],[7,.419,2.704,.076,1.924,1.182,.9594,.118,1.882],[8,.373,2.847,.136,1.864,1.099,.9650,.185,1.815],[9,.337,2.970,.184,1.816,1.032,.9693,.239,1.761],[10,.308,3.078,.223,1.777,.975,.9727,.284,1.716]];
+const C=n=>{const r=CT.find(r=>r[0]===n);return r&&Object.fromEntries(CN.map((k,i)=>[k,r[i]]))};
+
+/* 예시 데이터 */
+const EXCAP=`10.011 10.038 10.012 10.009 9.987
+10.013 10.059 10.035 10.056 10.029
+10.034 10.026 9.962 10.050 10.038
+10.037 9.961 9.959 9.989 10.004
+10.031 10.018 10.038 9.998 10.031
+10.034 9.997 10.080 10.039 10.062
+9.998 9.994 10.008 10.016 10.042
+10.029 10.004 9.987 10.002 10.063
+9.992 10.029 10.035 9.968 10.022
+10.066 9.949 10.009 10.016 9.991`;
+const EXX=`25.02 25.00 24.94 25.03 25.03
+25.04 25.06 25.01 25.00 24.95
+25.02 24.98 24.98 24.95 24.96
+24.98 25.05 24.92 24.94 25.01
+25.06 25.02 24.92 24.90 25.01
+24.97 24.96 25.04 25.04 25.01
+25.01 25.02 25.06 25.02 25.02
+25.02 24.94 25.05 25.04 25.02
+24.92 24.97 25.03 24.93 24.99
+25.04 24.95 25.06 25.02 24.99
+25.01 25.03 25.00 25.05 24.97
+24.98 25.04 25.00 24.96 25.04
+25.06 24.98 24.94 24.99 24.99
+25.06 25.13 25.03 25.12 25.02
+24.97 25.03 25.05 25.03 25.01
+25.01 25.01 25.02 24.99 25.01
+25.02 25.00 25.03 25.02 25.08
+25.01 24.98 24.99 25.00 25.04
+24.99 25.02 25.07 24.90 24.96
+25.01 25.02 25.01 24.98 25.03`;
+const pair=(a,b)=>a.map((v,i)=>v+' '+b[i]).join('\n');
+const EX={xr:EXX,xs:EXX,
+ imr:'25.02\n25.04\n25.02\n24.98\n25.06\n24.97\n25.01\n25.02\n24.92\n25.04\n25.01\n24.98\n25.06\n25.18\n24.97\n25.01\n25.02\n25.01\n24.99\n25.01',
+ p:pair([5,7,4,6,9,3,6,5,8,4,16,6,5,7,4,6,3,7,5,6],[200,200,180,200,220,200,200,190,200,210,200,200,200,180,200,200,200,220,200,200]),
+ np:pair([3,2,4,1,3,5,2,3,9,2,3,4,2,1,3,2,4,3,2,3],Array(20).fill(100)),
+ c:[7,5,9,6,4,8,6,7,5,17,6,8,5,7,6,4,9,6,5,7].join('\n'),
+ u:pair([12,9,15,11,8,14,10,13,9,27,11,12,10,13,9,8,14,11,10,12],[10,8,12,10,8,12,10,10,8,12,10,10,10,12,8,8,12,10,10,10])};
+const HINT={xr:'한 줄이 한 부분군 (크기 2–10)',xs:'한 줄이 한 부분군 (크기 2–10)',imr:'측정값을 순서대로',p:'한 줄에 "불량수 검사수"',np:'한 줄에 "불량수 검사수" (검사수 일정)',c:'한 줄에 결점수 하나',u:'한 줄에 "결점수 검사단위수"'};
+
+S.cap=Object.assign({data:EXCAP,lsl:'9.90',usl:'10.15',tgt:'10.02',n:'5'},S.cap);
+S.cc=Object.assign({type:'xr',data:{}},S.cc);
+S.aql=Object.assign({lot:'5000',level:'II',rows:{cr:'',ma:'1.0',mi:'2.5'},found:{cr:'0',ma:'3',mi:'8'}},S.aql);
+S.sg=Object.assign({def:'38',units:'1200',opp:'12',level:'4.5'},S.sg);
+
+/* SVG 차트 */
+const ro=new ResizeObserver(es=>{for(const e of es){const s=e.target;if(s._d&&s.clientWidth!==s._w)s._d(s,s._o)}});
+const tick=(lo,hi,n)=>{const st=(hi-lo)/n;const p=10**Math.floor(Math.log10(st));const m=[1,2,2.5,5,10].find(m=>m*p>=st)*p;const out=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-12;v+=m)out.push(+v.toFixed(10));return{out,d:Math.max(0,-Math.floor(Math.log10(m))+(m/p===2.5?1:0))}};
+
+function lc(svg,o){
+ svg._o=o;svg._d=lc;if(!svg._ob){ro.observe(svg);svg._ob=1}
+ const W=svg._w=svg.clientWidth;if(!W||!o){svg.innerHTML='';return}
+ const H=230,L=8,R=92,T=12,B=30,N=o.pts.length;
+ const all=[...o.pts,...o.ucl,...o.lcl,o.cl].filter(Number.isFinite);let lo=Math.min(...all),hi=Math.max(...all);const pd=(hi-lo)*.08||1;lo-=pd;hi+=pd;
+ const dx=N>1?(W-L-R)/(N-1):0,X=i=>L+(N>1?i*dx:(W-L-R)/2),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ const step=a=>a.every(v=>v===a[0])?`M${L} ${Y(a[0])}H${W-R}`:a.map((v,i)=>`${i?'L':'M'}${Math.max(L,X(i)-dx/2)} ${Y(v)}H${Math.min(W-R,X(i)+dx/2)}`).join('');
+ const k=Math.max(1,Math.ceil(N/((W-L-R)/34)));
+ let g=`<text x="${L}" y="${T-2}" style="fill:var(--ink);font-weight:600">${o.name}</text>`;
+ g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--rule)"/>`;
+ for(let i=0;i<N;i+=k)g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${i+1+(o.off||0)}</text>`;
+ const lim=[['UCL',o.ucl],['LCL',o.lcl]].filter(([,a])=>a.some(Number.isFinite));
+ for(const[,a]of lim)g+=`<path d="${step(a)}" fill="none" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.2" opacity=".7"/>`;
+ g+=`<path d="M${L} ${Y(o.cl)}H${W-R}" stroke="var(--g)" stroke-width="1.6"/>`;
+ g+=`<path d="${o.pts.map((v,i)=>`${i?'L':'M'}${X(i)} ${Y(v)}`).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`;
+ o.pts.forEach((v,i)=>{const b=o.flags.has(i);g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${b?5.5:3}" fill="${b?'var(--bad)':'var(--ink)'}"/>`});
+ const labs=[['UCL',o.ucl[N-1]],['CL',o.cl],['LCL',o.lcl[N-1]]].filter(l=>Number.isFinite(l[1])).map(l=>({t:l[0],v:l[1],y:Y(l[1])}));
+ for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
+ labs.forEach(l=>g+=`<text x="${W-R+8}" y="${l.y+4}" style="fill:${l.t==='CL'?'var(--g)':'var(--ink)'}">${l.t} ${fx(l.v,o.d)}</text>`);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g;
+}
+
+function hg(svg,o){
+ svg._o=o;svg._d=hg;if(!svg._ob){ro.observe(svg);svg._ob=1}
+ const W=svg._w=svg.clientWidth;if(!W||!o){svg.innerHTML='';return}
+ const H=270,L=8,R=8,T=30,B=30,{x,lsl,usl,t,mu,sw,so}=o,N=x.length;
+ const k=Math.min(20,Math.max(5,Math.ceil(Math.sqrt(N)))),mn=Math.min(...x),mx=Math.max(...x),w=(mx-mn)/k||1;
+ const bins=Array(k).fill(0);x.forEach(v=>bins[Math.min(k-1,Math.floor((v-mn)/w))]++);
+ const ss=[sw,so].filter(s=>Number.isFinite(s)&&s>0);
+ const ext=[mn,mx,lsl,usl,t,...ss.flatMap(s=>[mu-3.2*s,mu+3.2*s])].filter(Number.isFinite);
+ let lo=Math.min(...ext),hi=Math.max(...ext);const pd=(hi-lo)*.04;lo-=pd;hi+=pd;
+ const X=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+ const ym=Math.max(...bins,...ss.map(s=>N*w*pdf(mu,mu,s)))*1.08,Y=v=>H-B-v/ym*(H-T-B);
+ let g='';
+ bins.forEach((c,i)=>{if(c)g+=`<rect x="${X(mn+i*w)+1}" y="${Y(c)}" width="${Math.max(1,X(mn+(i+1)*w)-X(mn+i*w)-2)}" height="${H-B-Y(c)}" fill="var(--mist)" stroke="var(--g)" stroke-opacity=".35"/>`});
+ const curve=(s,dash,lab)=>{let d='';for(let j=0;j<=160;j++){const v=lo+(hi-lo)*j/160;d+=`${j?'L':'M'}${X(v).toFixed(1)} ${Y(N*w*pdf(v,mu,s)).toFixed(1)}`}
+  const lv=mu+(dash?-1.25:1.25)*s;return `<path d="${d}" fill="none" stroke="${dash?'var(--ink)':'var(--g)'}" stroke-width="2" ${dash?'stroke-dasharray="6 4"':''}/><text x="${X(lv)+(dash?-6:6)}" y="${Y(N*w*pdf(lv,mu,s))-6}" text-anchor="${dash?'end':'start'}" style="fill:${dash?'var(--ink)':'var(--g)'};font-weight:600">${lab}</text>`};
+ if(Number.isFinite(sw)&&sw>0)g+=curve(sw,0,'군내');
+ if(Number.isFinite(so)&&so>0)g+=curve(so,1,'전체');
+ const tk=tick(lo,hi,Math.max(3,Math.floor(W/110)));
+ g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--rule)"/>`;
+ tk.out.forEach(v=>g+=`<text x="${X(v)}" y="${H-10}" text-anchor="middle">${v.toFixed(tk.d)}</text>`);
+ [['LSL',lsl,'var(--bad)'],['USL',usl,'var(--bad)'],['목표',t,'var(--mut)']].forEach(([n,v,c])=>{if(Number.isFinite(v))g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T-6}" y2="${H-B}" stroke="${c}" stroke-width="2" ${n==='목표'?'stroke-dasharray="3 3"':''}/><text x="${X(v)}" y="${T-12}" text-anchor="middle" style="fill:${c};font-weight:600">${n}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g;
+}
+
+const figs=a=>a.filter(Boolean).map(([k,v,h])=>`<div class="fig${h?' hi':''}"><span>${k}</span><b>${v}</b></div>`).join('');
+const GR=[[1.67,'0등급','매우 충분'],[1.33,'1등급','충분'],[1,'2등급','보통 — 관리 주의'],[.67,'3등급','부족 — 개선 필요'],[-Infinity,'4등급','매우 부족 — 공정 개선 시급']];
+const grade=v=>GR.find(g=>v>=g[0]);
+
+/* 공정능력 */
+function cap(){
+ const c=S.cap,x=nums(c.data),lsl=num(c.lsl),usl=num(c.usl),t=num(c.tgt),n=parseInt(c.n)||1;
+ const hero=$('cap-hero');hero.className='hero';
+ if(x.length<2){hero.innerHTML='<div><div class="k">Cpk</div><div class="big">—</div></div><div class="v">측정값을 2개 이상 넣어 주세요.</div>';$('cap-figs').innerHTML='';$('cap-note').textContent='';hg($('cap-hist'),null);return}
+ const hl=Number.isFinite(lsl),hu=Number.isFinite(usl);
+ const mu=mean(x),so=sd(x);let sw,note,grp=0;
+ if(n===1){const mr=x.slice(1).map((v,i)=>Math.abs(v-x[i]));sw=mean(mr)/1.128;note='군내 σ = MR̄ / 1.128'}
+ else{const g=[];for(let i=0;i+n<=x.length;i+=n)g.push(x.slice(i,i+n));grp=g.length;
+  sw=g.length?mean(g.map(r=>Math.max(...r)-Math.min(...r)))/C(n).d2:NaN;
+  note=`군내 σ = R̄ / d₂ (부분군 ${g.length}개, n = ${n})`+(x.length%n?` · 끝의 ${x.length%n}개 값은 부분군에서 제외`:'')}
+ const ix=s=>{const up=(usl-mu)/(3*s),lw=(mu-lsl)/(3*s);return{p:hl&&hu?(usl-lsl)/(6*s):NaN,k:hl&&hu?Math.min(up,lw):hu?up:hl?lw:NaN}};
+ const Wi=ix(sw),O=ix(so);
+ const ex=s=>((hl?Phi((lsl-mu)/s):0)+(hu?Qt((usl-mu)/s):0))*1e6;
+ const obs=x.filter(v=>(hl&&v<lsl)||(hu&&v>usl)).length/x.length*1e6;
+ const cpm=hl&&hu&&Number.isFinite(t)?(usl-lsl)/(6*Math.sqrt(so*so+(mu-t)**2)):NaN;
+ const d=Math.max(dig(x)+1,2),gk=grade(Wi.k);
+ if(!hl&&!hu){hero.innerHTML='<div><div class="k">Cpk</div><div class="big">—</div></div><div class="v">LSL이나 USL 중 하나 이상을 넣어 주세요.</div>'}
+ else{if(Wi.k<1)hero.className='hero bad';
+  hero.innerHTML=`<div><div class="k">${hl&&hu?'Cpk':hu?'Cpu':'Cpl'} (군내)</div><div class="big">${fx(Wi.k,2)}</div></div><div class="v">${gk?gk[1]+' · '+gk[2]:''}<div class="k">Ppk ${fx(O.k,2)} · 예상 불량 ${fppm(ex(so))} PPM</div></div>`}
+ $('cap-figs').innerHTML=figs([['Cp',fx(Wi.p,2),1],['Cpk',fx(Wi.k,2),1],['Pp',fx(O.p,2)],['Ppk',fx(O.k,2)],Number.isFinite(cpm)&&['Cpm',fx(cpm,2)],['평균',fx(mu,d)],['σ 군내',fx(sw,d+1)],['σ 전체',fx(so,d+1)],['예상 PPM 군내',fppm(ex(sw))],['예상 PPM 전체',fppm(ex(so))],['실측 PPM',fppm(obs)],['데이터 수',x.length],['최소',fx(Math.min(...x),d-1)],['최대',fx(Math.max(...x),d-1)]]);
+ $('cap-note').textContent=note+'. 실선은 군내, 점선은 전체 표준편차 기준 정규분포입니다.';
+ $('cap-ex').hidden=c.data!==EXCAP;
+ hg($('cap-hist'),{x,lsl,usl,t,mu,sw,so});
+}
+
+/* 판정 규칙 */
+const RN={1:'관리한계 밖',2:'연속 9점 한쪽',3:'연속 6점 증가/감소',4:'연속 14점 교대 증감',5:'3점 중 2점 2σ 밖',6:'5점 중 4점 1σ 밖',7:'연속 15점 ±1σ 안',8:'연속 8점 ±1σ 밖'};
+function rules(o,set){
+ const{pts:x,cl}=o,N=x.length,F=new Map(),add=(i,r)=>{if(!set.includes(r))return;if(!F.has(i))F.set(i,[]);F.get(i).push(r)};
+ const z=x.map((v,i)=>{const s=(o.ucl[i]-cl)/3;return s>0?(v-cl)/s:0});
+ const run=(test,len,r)=>{let c=0;for(let i=0;i<N;i++){c=test(i)?c+1:0;if(c>=len)add(i,r)}};
+ x.forEach((v,i)=>{if(v>o.ucl[i]||v<o.lcl[i])add(i,1)});
+ let c=0,sd0=0;for(let i=0;i<N;i++){const s=Math.sign(x[i]-cl);c=s&&s===sd0?c+1:s?1:0;sd0=s;if(c>=9)add(i,2)}
+ let up=0,dn=0;for(let i=1;i<N;i++){up=x[i]>x[i-1]?up+1:0;dn=x[i]<x[i-1]?dn+1:0;if(up>=5||dn>=5)add(i,3)}
+ let al=0;for(let i=2;i<N;i++){const a=Math.sign(x[i]-x[i-1]),b=Math.sign(x[i-1]-x[i-2]);al=a&&b&&a!==b?(al||1)+1:0;if(al>=13)add(i,4)}
+ const win=(i,w,th,need)=>{if(i<w-1)return;const s=z.slice(i-w+1,i+1);for(const sg of[1,-1])if(sg*z[i]>th&&s.filter(v=>sg*v>th).length>=need)return true};
+ for(let i=0;i<N;i++){if(win(i,3,2,2))add(i,5);if(win(i,5,1,4))add(i,6)}
+ run(i=>Math.abs(z[i])<1,15,7);run(i=>Math.abs(z[i])>1,8,8);
+ return F;
+}
+
+/* 관리도 계산 */
+function ccCalc(type,text){
+ const rs=rowsOf(text),V=[1,2,3,4,5,6,7,8],A=[1,2,3,4],U=[1];
+ const cst=(a,v)=>a.map(()=>v);
+ if(type==='imr'){const x=rs.flat();if(x.length<3)return{err:'측정값이 3개 이상 필요합니다.'};
+  const mr=x.slice(1).map((v,i)=>Math.abs(v-x[i])),mb=mean(mr),m=mean(x),d=dig(x)+1;
+  return{main:{name:'I 관리도',pts:x,cl:m,ucl:cst(x,m+2.66*mb),lcl:cst(x,m-2.66*mb),d,set:V},
+   sub:{name:'MR 관리도',pts:mr,cl:mb,ucl:cst(mr,3.267*mb),lcl:cst(mr,0),off:1,d,set:U},
+   figs:[['x̄',fx(m,d)],['MR̄',fx(mb,d)],['UCL',fx(m+2.66*mb,d)],['LCL',fx(m-2.66*mb,d)],['추정 σ',fx(mb/1.128,d+1)],['점 수',x.length]]}}
+ if(type==='xr'||type==='xs'){
+  const cnt={};rs.forEach(r=>cnt[r.length]=(cnt[r.length]||0)+1);const n=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  if(!C(n))return{err:'부분군 크기는 2–10이어야 합니다. 한 줄에 한 부분군씩 넣어 주세요.'};
+  const g=rs.filter(r=>r.length===n);if(g.length<2)return{err:'부분군이 2개 이상 필요합니다.'};
+  const k=C(n),xb=g.map(mean),xx=mean(xb),d=dig(rs.flat())+1,skip=rs.length-g.length;
+  const disp=type==='xr'?g.map(r=>Math.max(...r)-Math.min(...r)):g.map(sd),db=mean(disp);
+  const [Am,Dl,Du,nm]=type==='xr'?[k.A2,k.D3,k.D4,'R']:[k.A3,k.B3,k.B4,'s'];
+  const sig=type==='xr'?db/k.d2:db/k.c4;
+  return{main:{name:'X̄ 관리도',pts:xb,cl:xx,ucl:cst(xb,xx+Am*db),lcl:cst(xb,xx-Am*db),d,set:V},
+   sub:{name:nm+' 관리도',pts:disp,cl:db,ucl:cst(disp,Du*db),lcl:cst(disp,Dl*db),d,set:U},
+   note:skip?`크기가 ${n}이 아닌 부분군 ${skip}개는 제외했습니다.`:'',
+   figs:[['총평균 x̄',fx(xx,d)],[nm+'̄',fx(db,d)],['UCL',fx(xx+Am*db,d)],['LCL',fx(xx-Am*db,d)],['추정 σ',fx(sig,d+1)],['부분군',`${g.length} × ${n}`]]}}
+ if(type==='c'){const x=rs.flat();if(x.length<2)return{err:'데이터가 2개 이상 필요합니다.'};const m=mean(x),s=Math.sqrt(m);
+  return{main:{name:'c 관리도',pts:x,cl:m,ucl:cst(x,m+3*s),lcl:cst(x,Math.max(0,m-3*s)),d:2,set:A},figs:[['c̄',fx(m,2)],['UCL',fx(m+3*s,2)],['LCL',fx(Math.max(0,m-3*s),2)],['점 수',x.length]]}}
+ const g=rs.filter(r=>r.length>=2);if(g.length<2)return{err:'한 줄에 두 값씩, 2줄 이상 필요합니다.'};
+ const c=g.map(r=>r[0]),n=g.map(r=>r[1]);if(n.some(v=>v<=0))return{err:'검사수는 0보다 커야 합니다.'};
+ const pb=sum(c)/sum(n);
+ if(type==='p'){if(c.some((v,i)=>v>n[i]))return{err:'불량수가 검사수보다 큰 줄이 있습니다.'};const pts=c.map((v,i)=>v/n[i]),sg=n.map(v=>Math.sqrt(pb*(1-pb)/v));
+  return{main:{name:'p 관리도',pts,cl:pb,ucl:sg.map(s=>Math.min(1,pb+3*s)),lcl:sg.map(s=>Math.max(0,pb-3*s)),d:4,set:A},
+   figs:[['p̄',(pb*100).toFixed(2)+'%'],['UCL (n̄)',fx(pb+3*Math.sqrt(pb*(1-pb)/mean(n)),4)],['총 검사수',fi(sum(n))],['총 불량수',fi(sum(c))]],note:n.every(v=>v===n[0])?'':'검사수가 달라 한계선이 점마다 다릅니다.'}}
+ if(type==='np'){const nb=mean(n),m=nb*pb,s=Math.sqrt(m*(1-pb));
+  return{main:{name:'np 관리도',pts:c,cl:m,ucl:cst(c,m+3*s),lcl:cst(c,Math.max(0,m-3*s)),d:2,set:A},
+   figs:[['np̄',fx(m,2)],['p̄',(pb*100).toFixed(2)+'%'],['UCL',fx(m+3*s,2)],['LCL',fx(Math.max(0,m-3*s),2)]],note:n.every(v=>v===n[0])?'':'검사수가 일정하지 않습니다. p 관리도를 권장합니다.'}}
+ const pts=c.map((v,i)=>v/n[i]),sg=n.map(v=>Math.sqrt(pb/v));
+ return{main:{name:'u 관리도',pts,cl:pb,ucl:sg.map(s=>pb+3*s),lcl:sg.map(s=>Math.max(0,pb-3*s)),d:3,set:A},
+  figs:[['ū',fx(pb,3)],['UCL (n̄)',fx(pb+3*Math.sqrt(pb/mean(n)),3)],['총 단위수',fi(sum(n))],['총 결점수',fi(sum(c))]],note:n.every(v=>v===n[0])?'':'단위수가 달라 한계선이 점마다 다릅니다.'}
+}
+
+function cc(){
+ const t=S.cc.type;if(S.cc.data[t]==null)S.cc.data[t]=EX[t];
+ $('cc-type').value=t;$('cc-hint').textContent=HINT[t];
+ if($('cc-data').value!==S.cc.data[t])$('cc-data').value=S.cc.data[t];
+ const r=ccCalc(t,S.cc.data[t]),hero=$('cc-hero');
+ if(r.err){hero.className='hero bad';hero.innerHTML=`<div class="v">${r.err}</div>`;$('cc-figs').innerHTML='';$('cc-viol').innerHTML='';lc($('cc-main'),null);lc($('cc-sub'),null);return}
+ const cs=[r.main,r.sub].filter(Boolean);cs.forEach(o=>o.flags=rules(o,o.set));
+ const lab=t==='xr'||t==='xs'?'부분군':'점';
+ const items=cs.flatMap(o=>[...o.flags].map(([i,rr])=>`<li><b>${o.name.replace(' 관리도','')} · ${lab} ${i+1+(o.off||0)}</b> (${fx(o.pts[i],o.d)}) — ${rr.map(k=>'규칙 '+k+': '+RN[k]).join(', ')}</li>`));
+ const nOut=cs.reduce((a,o)=>a+o.flags.size,0);
+ hero.className=nOut?'hero bad':'hero';
+ hero.innerHTML=nOut?`<div><div class="k">이상 신호</div><div class="big">${nOut}점</div></div><div class="v">관리 이탈 — 원인을 조사하세요${r.note?'<div class="k">'+r.note+'</div>':''}</div>`:`<div><div class="k">이상 신호</div><div class="big">0점</div></div><div class="v">관리 상태 — 판정 규칙에 걸린 점이 없습니다${r.note?'<div class="k">'+r.note+'</div>':''}</div>`;
+ $('cc-figs').innerHTML=figs(r.figs);
+ $('cc-viol').innerHTML=items.join('');
+ lc($('cc-main'),r.main);$('cc-sub').style.display=r.sub?'':'none';lc($('cc-sub'),r.sub||null);
+}
+
+/* AQL */
+const LB=[8,15,25,50,90,150,280,500,1200,3200,10000,35000,150000,500000,Infinity];
+const LV={'S-1':'AAAABBBBCCCCDDD','S-2':'AAABBBCCCDDDEEE','S-3':'AABBCCDDEEFFGGH','S-4':'AABCCDEEFGGHJJK','I':'AABCCDEFGHJKLMN','II':'ABCDEFGHJKLMNPQ','III':'BCDEFGHJKLMNPQR'};
+const LT='ABCDEFGHJKLMNPQR',SZ=[2,3,5,8,13,20,32,50,80,125,200,315,500,800,1250,2000];
+const AQ=['0.010','0.015','0.025','0.040','0.065','0.10','0.15','0.25','0.40','0.65','1.0','1.5','2.5','4.0','6.5','10','15','25','40','65','100','150','250','400','650','1000'];
+const ACV={14:0,17:1,18:2,19:3,20:5,21:7,22:10,23:14,24:21,25:30,26:44};
+const cell=(r,c)=>{const d=r+c;if(d<=13)return'D';if(d===15)return r===0?'D':'U';if(d===16)return r===15?'U':'D';if(d>=25&&(r>4||d>26))return'U';return ACV[d]};
+const plan=(r0,c)=>{let r=r0,v,i=0;while(i++<40){v=cell(r,c);if(v==='D')r++;else if(v==='U')r--;else break}return{r,ac:v}};
+const CLS=[['cr','치명 결점'],['ma','중결점'],['mi','경결점']];
+$('aql-rows').innerHTML=CLS.map(([k,n])=>`<div class="row2"><label>${n} AQL<select id="aql-${k}"><option value="">미적용</option>${AQ.map(a=>`<option>${a}</option>`).join('')}</select></label><label>발견 불량수<input id="f-${k}" inputmode="numeric" placeholder="선택"></label></div>`).join('');
+function aql(){
+ const a=S.aql,lot=Math.floor(num(a.lot)),hero=$('aql-hero');hero.className='hero';
+ if(!(lot>=2)){hero.innerHTML='<div class="v">로트 크기를 2 이상으로 넣어 주세요.</div>';$('aql-table').innerHTML='';return}
+ const r0=LT.indexOf(LV[a.level][LB.findIndex(b=>lot<=b)]),n0=SZ[r0];
+ hero.innerHTML=`<div><div class="k">시료문자 ${LT[r0]}</div><div class="big">${n0>=lot?'전수':fi(n0)+'개'}</div></div><div class="v">로트 ${fi(lot)}개 · 검사수준 ${a.level} · 보통검사 1회<div class="k">${n0>=lot?'시료크기가 로트 크기 이상이므로 전수검사':'로트에서 무작위로 '+fi(n0)+'개 추출'}</div></div>`;
+ const rows=CLS.filter(([k])=>a.rows[k]).map(([k,nm])=>{const c=AQ.indexOf(a.rows[k]),p=plan(r0,c),n=SZ[p.r],full=n>=lot,f=num(a.found[k]);
+  const ac=p.ac,v=Number.isFinite(f)?(f<=ac?'<span class="ok">합격</span>':'<span class="ng">불합격</span>'):'—';
+  return`<tr><td>${nm}</td><td class="n">${a.rows[k]}</td><td class="n">${LT[p.r]}${p.r!==r0?(p.r>r0?' ↓':' ↑'):''}</td><td class="n">${full?'전수 '+fi(lot):fi(n)}</td><td class="n">${ac}</td><td class="n">${ac+1}</td><td class="n">${Number.isFinite(f)?f:'—'}</td><td>${v}</td></tr>`});
+ $('aql-table').innerHTML=`<thead><tr><th>결점 등급</th><th class="n">AQL</th><th class="n">시료문자</th><th class="n">시료크기</th><th class="n">Ac</th><th class="n">Re</th><th class="n">발견</th><th>판정</th></tr></thead><tbody>${rows.join('')||'<tr><td colspan="8">AQL을 하나 이상 선택하세요.</td></tr>'}</tbody>`;
+}
+
+/* 시그마 */
+const sigOf=dpo=>dpo<=0?Infinity:dpo>=1?-Infinity:-invN(dpo)+1.5;
+function sg(){
+ const s=S.sg,D=num(s.def),U=num(s.units),O=num(s.opp)||1,hero=$('sg-hero');hero.className='hero';
+ const ok=D>=0&&U>0&&O>0,dpu=D/U,dpo=D/(U*O),dpmo=dpo*1e6,lv=sigOf(dpo);
+ if(!ok){hero.innerHTML='<div class="v">결점수, 단위수, 기회수를 넣어 주세요.</div>';$('sg-figs').innerHTML=''}
+ else{if(lv<3)hero.className='hero bad';
+  hero.innerHTML=`<div><div class="k">시그마 수준</div><div class="big">${lv===Infinity?'∞':fx(lv,2)+'σ'}</div></div><div class="v">DPMO ${fi(dpmo)}<div class="k">${lv===Infinity?'결점 0 — 수준을 계산할 수 없습니다':'장기 1.5σ 이동 반영 (단기 Z '+fx(lv-1.5,2)+')'}</div></div>`;
+  $('sg-figs').innerHTML=figs([['DPU',fx(dpu,4)],['DPO',fx(dpo,6)],['DPMO',fi(dpmo),1],['수율 (1 − DPO)',fx((1-dpo)*100,3)+'%'],['RTY ≈ e^−DPU',fx(Math.exp(-dpu)*100,2)+'%'],['총 기회수',fi(U*O)]])}
+ const L=[1,2,3,4,5,6].map(l=>({t:l+'σ',v:Qt(l-1.5)*1e6}));if(ok&&Number.isFinite(lv)&&dpmo>0)L.push({t:'현재 '+fx(lv,2)+'σ',v:dpmo,cur:1});
+ L.sort((a,b)=>b.v-a.v);const w=v=>Math.max(2,(Math.log10(Math.max(v,.1))+1)/7*100);
+ $('sg-ladder').innerHTML=L.map(r=>`<div class="lr${r.cur?' cur':''}"><span>${r.t}</span><i style="width:${w(r.v)}%"></i><span>${r.v<10?r.v.toFixed(1):fi(r.v)}</span></div>`).join('');
+ const t=num(s.level);$('sg-rev').textContent=Number.isFinite(t)?`${t}σ → DPMO ${(()=>{const v=Qt(t-1.5)*1e6;return v<10?v.toFixed(2):fi(v)})()} · 수율 ${(100-Qt(t-1.5)*100).toFixed(5)}%`:'';
+}
+
+
+/* Gage R&R */
+const EXG=`0.22 0.08 0.16
+1.01 1.08 1.07
+-1.00 -1.02 -1.03
+0.86 0.87 0.85
+-0.22 -0.39 -0.24
+-0.21 -0.15 -0.34
+1.66 1.47 1.65
+-0.12 -0.03 0.27
+-0.30 0.06 0.00
+0.62 0.71 0.72
+
+0.33 0.18 0.13
+1.17 1.13 1.24
+-0.81 -0.59 -0.94
+0.88 0.90 0.76
+0.12 -0.40 -0.15
+-0.18 0.08 -0.35
+1.96 1.74 1.81
+0.18 0.34 0.13
+0.07 0.12 0.30
+0.49 0.96 0.89
+
+-0.05 0.04 -0.05
+1.24 1.07 1.02
+-0.95 -0.94 -0.94
+0.71 1.06 0.58
+-0.75 -0.33 -0.33
+-0.27 -0.34 -0.33
+1.67 1.75 1.58
+0.02 0.29 0.13
+-0.24 0.16 -0.03
+0.51 0.44 0.61`;
+S.grr=Object.assign({data:EXG,tol:'8'},S.grr);
+const K1={2:.8862,3:.5908},K2={2:.7071,3:.5231},K3={2:.7071,3:.5231,4:.4467,5:.4030,6:.3742,7:.3534,8:.3375,9:.3249,10:.3146};
+function grr(){
+ const hero=$('grr-hero'),B=S.grr.data.split(/\n\s*\n/).map(rowsOf).filter(b=>b.length),k=B.length,p=B[0]?.length,r=B[0]?.[0]?.length;
+ const bad=m=>{hero.className='hero bad';hero.innerHTML=`<div class="v">${m}</div>`;$('grr-figs').innerHTML='';$('grr-bars').innerHTML=''};
+ if(k<2||k>3)return bad('측정자 2–3명의 블록을 빈 줄로 나눠 넣어 주세요.');
+ if(!K3[p])return bad('부품은 2–10개여야 합니다.');
+ if(!K1[r])return bad('반복 측정은 2–3회여야 합니다.');
+ if(B.some(b=>b.length!==p||b.some(row=>row.length!==r)))return bad(`모든 측정자가 부품 ${p}개 × ${r}회로 같아야 합니다.`);
+ const EV=mean(B.map(b=>mean(b.map(row=>Math.max(...row)-Math.min(...row)))))*K1[r];
+ const om=B.map(b=>mean(b.flat())),xd=Math.max(...om)-Math.min(...om),av2=(xd*K2[k])**2-EV**2/(p*r),AV=av2>0?Math.sqrt(av2):0;
+ const G=Math.sqrt(EV**2+AV**2),pm=[...Array(p)].map((_,j)=>mean(B.flatMap(b=>b[j]))),PV=(Math.max(...pm)-Math.min(...pm))*K3[p],TV=Math.sqrt(G**2+PV**2);
+ const pc=v=>100*v/TV,ndc=Math.floor(1.41*PV/G),tol=num(S.grr.tol),pt=tol>0?600*G/tol:NaN,g=pc(G),d=dig(B.flat().flat())+1;
+ const vd=g<10?'허용 — 측정시스템 양호':g<=30?'조건부 — 용도·비용을 따져 결정':'불가 — 측정시스템 개선 필요';
+ hero.className=g>30?'hero bad':'hero';
+ hero.innerHTML=`<div><div class="k">%GRR</div><div class="big">${fx(g,1)}%</div></div><div class="v">${vd}<div class="k">ndc ${ndc}${ndc<5?' — 5 미만이라 부품 구별력이 부족합니다':' — 부품 구별력 충분'}${EV>AV?' · 반복성(측정기) 비중이 큼':' · 재현성(측정자) 비중이 큼'}</div></div>`;
+ $('grr-figs').innerHTML=figs([['반복성 EV',fx(EV,d)],['재현성 AV',fx(AV,d)],['GRR',fx(G,d),1],['부품변동 PV',fx(PV,d)],['총변동 TV',fx(TV,d)],['ndc',ndc],Number.isFinite(pt)&&['%공차',fx(pt,1)+'%'],['측정자·부품·반복',`${k} × ${p} × ${r}`]]);
+ const rows=[['반복성 %EV',pc(EV)],['재현성 %AV',pc(AV)],['%GRR',g,1],['부품 %PV',pc(PV),2]];if(Number.isFinite(pt))rows.push(['%공차',pt,1]);
+ $('grr-bars').innerHTML=rows.map(([n,v,f])=>`<div class="gr"><span>${n}</span><div class="gt${f===1&&v>30?' bad':''}"><i style="width:${Math.min(100,v)}%"></i>${f===2?'':'<s style="left:10%"></s><s style="left:30%"></s>'}</div><span>${fx(v,1)}%</span></div>`).join('');
+}
+
+/* QC 7가지 수법 */
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EXPA='스크래치 48\n치수 불량 31\n이물 17\n버(Burr) 9\n변색 6\n찍힘 4\n기타 5';
+const EXFB={head:'외관 스크래치 불량 증가',c:['신입 작업자 교육 부족\n장갑 미착용','컨베이어 가이드 마모\n지그 표면 손상','보호필름 접착력 저하\n원소재 표면 경도 편차','적재 방법 미표준화\n취급 횟수 과다','외관 한도견본 불명확\n검사 조도 부족','작업장 분진\n야간 조명 부족']};
+const EXSC='150 46.1\n155 46.8\n160 50.3\n165 46.1\n170 50.2\n175 47.4\n180 53.4\n185 52.5\n190 55.0\n195 52.6\n200 54.6\n205 54.1\n210 54.0\n215 56.0\n220 54.4\n225 56.4\n230 58.7\n235 58.3\n240 58.1\n245 62.9';
+S.pa=Object.assign({data:EXPA},S.pa);
+S.fb=Object.assign({head:EXFB.head,c:[...EXFB.c]},S.fb);
+S.sc=Object.assign({data:EXSC,xn:'경화 온도 (℃)',yn:'경도 (HRC)'},S.sc);
+
+function paDraw(svg,o){
+ svg._o=o;svg._d=paDraw;if(!svg._ob){ro.observe(svg);svg._ob=1}
+ const W=svg._w=svg.clientWidth;if(!W||!o){svg.innerHTML='';return}
+ const it=o.items,n=it.length,L=44,R=48,T=16,bw=(W-L-R)/n,rot=bw<84,B=rot?96:40,H=260+B;
+ const Y=v=>T+(1-v/o.total)*(H-T-B),Yp=p=>T+(1-p/100)*(H-T-B);
+ let g=`<path d="M${L} ${H-B}H${W-R}" stroke="var(--rule)"/>`;
+ tick(0,o.total,4).out.forEach(v=>g+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`);
+ [0,20,40,60,80,100].forEach(p=>g+=`<text x="${W-R+6}" y="${Yp(p)+4}">${p}%</text>`);
+ it.forEach((d,i)=>{const x=L+i*bw;g+=`<rect x="${x+bw*.1}" y="${Y(d.v)}" width="${bw*.8}" height="${H-B-Y(d.v)}" fill="var(--g)" opacity="${d.vital?1:.3}" rx="2"/>`;
+  g+=rot?`<text transform="translate(${x+bw/2+4} ${H-B+12}) rotate(-40)" text-anchor="end">${esc(d.k)}</text>`:`<text x="${x+bw/2}" y="${H-B+20}" text-anchor="middle">${esc(d.k)}</text>`});
+ g+=`<path d="M${L} ${Yp(80)}H${W-R}" stroke="var(--bad)" stroke-dasharray="5 4"/>`;
+ g+=`<path d="${it.map((d,i)=>`${i?'L':'M'}${L+i*bw+bw/2} ${Yp(d.cum)}`).join('')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ it.forEach((d,i)=>g+=`<circle cx="${L+i*bw+bw/2}" cy="${Yp(d.cum)}" r="3.5" fill="var(--ink)"/>`);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g;
+}
+function pareto(){
+ const hero=$('pa-hero');hero.className='hero';
+ const it=S.pa.data.split('\n').map(l=>l.trim().match(/^(.*?)[\s,:\t]+([+]?\d+(?:\.\d+)?)$/)).filter(Boolean).map(m=>({k:m[1].trim()||'항목',v:+m[2]})).filter(d=>d.v>0);
+ if(it.length<2){hero.className='hero bad';hero.innerHTML='<div class="v">한 줄에 "항목 수량"으로 2개 이상 넣어 주세요.</div>';$('pa-table').innerHTML='';paDraw($('pa-svg'),null);return}
+ const other=d=>/^기타|^other/i.test(d.k);it.sort((a,b)=>other(a)-other(b)||b.v-a.v);
+ const total=sum(it.map(d=>d.v));let c=0,vit=0;it.forEach(d=>{const before=c;c+=d.v;d.pct=100*d.v/total;d.cum=100*c/total;d.vital=before/total<.8&&!other(d);if(d.vital)vit++});
+ const vs=it.filter(d=>d.vital),vp=sum(vs.map(d=>d.pct));
+ hero.innerHTML=`<div><div class="k">중요한 소수</div><div class="big">${vit}개 항목</div></div><div class="v">${vs.map(d=>esc(d.k)).join(', ')}이 전체의 ${vp.toFixed(1)}%<div class="k">총 ${fi(total)}건 · 항목 ${it.length}개</div></div>`;
+ $('pa-table').innerHTML=`<thead><tr><th>항목</th><th class="n">수량</th><th class="n">비율</th><th class="n">누적</th></tr></thead><tbody>${it.map(d=>`<tr><td>${d.vital?'<b>'+esc(d.k)+'</b>':esc(d.k)}</td><td class="n">${fi(d.v)}</td><td class="n">${d.pct.toFixed(1)}%</td><td class="n">${d.cum.toFixed(1)}%</td></tr>`).join('')}</tbody>`;
+ paDraw($('pa-svg'),{items:it,total});
+}
+
+const M6S=['사람','기계','재료','방법','측정','환경'];
+function fbDraw(svg,o){
+ svg._o=o;svg._d=fbDraw;if(!svg._ob){ro.observe(svg.parentElement);svg.parentElement._d=()=>fbDraw(svg,svg._o);svg._ob=1}
+ const W=Math.max(900,svg.parentElement.clientWidth);svg._w=W;
+ const cats=o.c.map(t=>t.split('\n').map(v=>v.trim()).filter(Boolean));
+ const rh=26,mx=k=>Math.max(2,...cats.slice(k,k+3).map(a=>a.length)),hT=(mx(0)+1)*rh+20,hB=(mx(3)+1)*rh+20;
+ const T=34,yS=T+hT,H=yS+hB+34,hw=180,xE=W-hw-20,us=xE-40;
+ let g=`<path d="M20 ${yS}H${xE}" stroke="var(--ink)" stroke-width="3.5"/><path d="M${xE} ${yS-10}l14 10-14 10z" fill="var(--ink)"/>`;
+ const head=o.head||'문제를 적으세요',lines=[];for(let i=0;i<head.length&&lines.length<4;i+=11)lines.push(head.slice(i,i+11));
+ g+=`<rect x="${W-hw-4}" y="${yS-52}" width="${hw-8}" height="104" rx="10" fill="var(--g)"/>`;
+ lines.forEach((l,i)=>g+=`<text x="${W-hw/2-8}" y="${yS+(i-(lines.length-1)/2)*22+6}" text-anchor="middle" style="fill:var(--gi);font:600 17px 'Noto Sans KR',sans-serif">${esc(l)}</text>`);
+ cats.forEach((it,i)=>{const top=i<3,col=i%3,xe=40+us*(col+.95)/3,h=top?hT:hB,xs=xe-h*.5,ys=top?yS-h:yS+h;
+  g+=`<path d="M${xs} ${ys}L${xe} ${yS}" stroke="var(--ink)" stroke-opacity=".7" stroke-width="2.2"/>`;
+  g+=`<text x="${xs}" y="${top?ys-10:ys+20}" text-anchor="middle" style="fill:var(--g);font:600 16px 'Noto Sans KR',sans-serif">${M6S[i]}</text>`;
+  it.forEach((c,j)=>{const t=top?(j+1)/(it.length+1):1-(j+1)/(it.length+1),px=xs+(xe-xs)*t,py=ys+(yS-ys)*t;
+   g+=`<path d="M${px-10} ${py}H${px}" stroke="var(--g)" stroke-width="2"/><text x="${px-14}" y="${py+5}" text-anchor="end" style="fill:var(--ink);font-size:14px">${esc(c)}</text>`})});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=g;
+}
+const fish=()=>fbDraw($('fb-svg'),S.fb);
+
+function scDraw(svg,o){
+ svg._o=o;svg._d=scDraw;if(!svg._ob){ro.observe(svg);svg._ob=1}
+ const W=svg._w=svg.clientWidth;if(!W||!o){svg.innerHTML='';return}
+ const H=320,L=54,R=14,T=14,B=50,{x,y,a,b}=o;
+ const pad=(lo,hi)=>{const p=(hi-lo)*.06||1;return[lo-p,hi+p]};
+ const [x0,x1]=pad(Math.min(...x),Math.max(...x)),[y0,y1]=pad(Math.min(...y),Math.max(...y));
+ const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+ let g=`<path d="M${L} ${T}V${H-B}H${W-R}" fill="none" stroke="var(--rule)"/>`;
+ const tx=tick(x0,x1,Math.max(3,Math.floor(W/110))),ty=tick(y0,y1,5);
+ tx.out.forEach(v=>g+=`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${v.toFixed(tx.d)}</text>`);
+ ty.out.forEach(v=>g+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(ty.d)}</text>`);
+ g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${esc(o.xn)}</text><text x="${L+6}" y="${T+12}" style="fill:var(--ink);font-weight:600">${esc(o.yn)}</text>`;
+ g+=`<path d="M${X(x0)} ${Y(a+b*x0)}L${X(x1)} ${Y(a+b*x1)}" stroke="var(--g)" stroke-width="2.5"/>`;
+ x.forEach((v,i)=>g+=`<circle cx="${X(v)}" cy="${Y(y[i])}" r="4.5" fill="var(--ink)" opacity=".85"/>`);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g;
+}
+function scatter(){
+ const hero=$('sc-hero'),p=rowsOf(S.sc.data).filter(r=>r.length>=2),x=p.map(r=>r[0]),y=p.map(r=>r[1]);hero.className='hero';
+ if(p.length<3){hero.className='hero bad';hero.innerHTML='<div class="v">한 줄에 "X Y"로 3쌍 이상 넣어 주세요.</div>';$('sc-figs').innerHTML='';scDraw($('sc-svg'),null);return}
+ const mx=mean(x),my=mean(y),sxy=sum(x.map((v,i)=>(v-mx)*(y[i]-my))),sxx=sum(x.map(v=>(v-mx)**2)),syy=sum(y.map(v=>(v-my)**2));
+ const r=sxy/Math.sqrt(sxx*syy),b=sxy/sxx,a=my-b*mx,ar=Math.abs(r);
+ const str=!Number.isFinite(r)?'계산 불가 (값이 모두 같음)':ar>=.7?'강한':ar>=.4?'중간 정도의':ar>=.2?'약한':'거의 없는';
+ const dir=r>0?'양(+)의 상관 — X가 커지면 Y도 커짐':'음(−)의 상관 — X가 커지면 Y는 작아짐';
+ hero.innerHTML=`<div><div class="k">상관계수 r</div><div class="big">${fx(r,3)}</div></div><div class="v">${ar<.2?'상관이 거의 없습니다':str+' '+dir}<div class="k">상관은 인과가 아닙니다. 층별·실험으로 확인하세요.</div></div>`;
+ $('sc-figs').innerHTML=figs([['R²',fx(r*r,3),1],['기울기',fx(b,4)],['절편',fx(a,3)],['데이터 쌍',p.length]])+`<div class="fig" style="grid-column:1/-1"><span>회귀식</span><b>Y = ${fx(a,3)} ${b<0?'−':'+'} ${fx(Math.abs(b),4)} X</b></div>`;
+ scDraw($('sc-svg'),{x,y,a,b,xn:S.sc.xn||'X',yn:S.sc.yn||'Y'});
+}
+
+/* 공식 탭 표 */
+$('const-table').innerHTML=`<thead><tr>${CN.map(k=>`<th class="n">${k.replace(/(\d)/,'<sub>$1</sub>')}</th>`).join('')}</tr></thead><tbody>${CT.map(r=>`<tr>${r.map((v,i)=>`<td class="n">${i?(i===6?v.toFixed(4):v.toFixed(3)):v}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('grade-body').innerHTML=GR.map((g,i)=>`<tr><td>${g[1]}</td><td>${i===0?'1.67 이상':i===4?'0.67 미만':g[0]+' – '+GR[i-1][0]}</td><td>${g[2]}</td><td class="n">${i===4?'—':fppm(2*Qt(3*g[0])*1e6)+' PPM'}</td></tr>`).join('');
+
+/* 입력 바인딩 */
+const bind=(id,get,set,fn)=>{const el=$(id);el.value=get();el.addEventListener('input',()=>{set(el.value);save();fn()})};
+bind('cap-data',()=>S.cap.data,v=>S.cap.data=v,cap);
+['lsl','usl','tgt','n'].forEach(k=>bind('cap-'+k,()=>S.cap[k],v=>S.cap[k]=v,cap));
+$('cap-sample').onclick=()=>{S.cap.data=$('cap-data').value=EXCAP;save();cap()};
+$('cap-clear').onclick=()=>{S.cap.data=$('cap-data').value='';save();cap();$('cap-data').focus()};
+$('cc-type').addEventListener('change',e=>{S.cc.type=e.target.value;save();cc()});
+$('cc-data').addEventListener('input',e=>{S.cc.data[S.cc.type]=e.target.value;save();cc()});
+$('cc-sample').onclick=()=>{S.cc.data[S.cc.type]=EX[S.cc.type];save();cc()};
+$('cc-clear').onclick=()=>{S.cc.data[S.cc.type]='';save();cc();$('cc-data').focus()};
+bind('aql-lot',()=>S.aql.lot,v=>S.aql.lot=v,aql);
+bind('aql-level',()=>S.aql.level,v=>S.aql.level=v,aql);
+CLS.forEach(([k])=>{bind('aql-'+k,()=>S.aql.rows[k]||'',v=>S.aql.rows[k]=v,aql);bind('f-'+k,()=>S.aql.found[k]||'',v=>S.aql.found[k]=v,aql)});
+['def','units','opp','level'].forEach(k=>bind('sg-'+k,()=>S.sg[k],v=>S.sg[k]=v,sg));
+bind('grr-data',()=>S.grr.data,v=>S.grr.data=v,grr);bind('grr-tol',()=>S.grr.tol,v=>S.grr.tol=v,grr);
+$('grr-sample').onclick=()=>{S.grr.data=$('grr-data').value=EXG;save();grr()};
+bind('pa-data',()=>S.pa.data,v=>S.pa.data=v,pareto);
+$('pa-sample').onclick=()=>{S.pa.data=$('pa-data').value=EXPA;save();pareto()};
+$('pa-clear').onclick=()=>{S.pa.data=$('pa-data').value='';save();pareto();$('pa-data').focus()};
+bind('fb-head',()=>S.fb.head,v=>S.fb.head=v,fish);
+for(let i=0;i<6;i++)bind('fb-'+i,()=>S.fb.c[i]||'',v=>S.fb.c[i]=v,fish);
+$('fb-sample').onclick=()=>{S.fb={head:EXFB.head,c:[...EXFB.c]};$('fb-head').value=S.fb.head;S.fb.c.forEach((v,i)=>$('fb-'+i).value=v);save();fish()};
+$('fb-clear').onclick=()=>{S.fb={head:'',c:['','','','','','']};$('fb-head').value='';for(let i=0;i<6;i++)$('fb-'+i).value='';save();fish();$('fb-head').focus()};
+['data','xn','yn'].forEach(k=>bind('sc-'+k,()=>S.sc[k],v=>S.sc[k]=v,scatter));
+$('sc-sample').onclick=()=>{S.sc.data=$('sc-data').value=EXSC;save();scatter()};
+$('sc-clear').onclick=()=>{S.sc.data=$('sc-data').value='';save();scatter();$('sc-data').focus()};
+$('grr-clear').onclick=()=>{S.grr.data=$('grr-data').value='';save();grr();$('grr-data').focus()};
+
+/* 화면 전환 */
+const VIEWS=['home','tools','qc7','capability','control','aql','sigma','grr','checksheet','pareto','fishbone','scatter','stratify','formulas'];
+const PARENT={capability:'tools',control:'tools',aql:'tools',sigma:'tools',grr:'tools',checksheet:'qc7',pareto:'qc7',fishbone:'qc7',scatter:'qc7',stratify:'qc7'};
+const show=e=>{const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';if(e)scrollTo(0,0);
+ document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(PARENT[v]||v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+addEventListener('hashchange',show);
+show();cap();cc();aql();sg();grr();pareto();fish();scatter();
+}
+</script>
+</body>
+</html>
