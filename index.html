@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QCOJ</title>
-<meta name="claude:search" content="QCOJ는 품질관리(QC) 실무용 계산 도구와 기법 모음이다. 왼쪽 메뉴의 QC 분석도구(공정능력, 관리도, AQL 샘플링, 시그마, Gage R&amp;R), QC 7가지 수법(체크시트 탭 집계, 파레토도, 특성요인도, 산점도, 층별 등), 계수표·공식에서 데이터를 붙여넣거나 칸을 눌러 계산하고 판정한다. 흰 바탕과 초록 강조색의 카드형 도구 사이트.">
+<title>Junbae</title>
+<meta name="claude:search" content="Junbae는 품질관리(QC) 실무용 계산 도구와 기법 모음이다. 왼쪽 메뉴의 QC 분석도구(공정능력, 관리도, AQL 샘플링, 시그마, Gage R&amp;R), QC 7가지 수법(체크시트 탭 집계, 파레토도, 특성요인도, 산점도, 층별 등), 계수표·공식에서 데이터를 붙여넣거나 칸을 눌러 계산하고 판정한다. 흰 바탕과 초록 강조색의 카드형 도구 사이트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e6f1ec);--mut:light-dark(#5b6160,#9db3a9);
@@ -29,8 +29,8 @@ header{border-right:1px solid var(--rule);padding:22px 16px;position:sticky;top:
 header .wrap{display:flex;flex-direction:column;gap:22px}
 .col{display:flex;flex-direction:column;min-height:100vh}.col main{flex:1}
 @media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}header{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:14px 16px 0}header .wrap{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px}.col{min-height:0}}
-.logo{display:inline-flex;align-items:center;gap:10px;min-height:48px;font:600 30px/1 "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.logo svg{width:34px;height:34px}
+.logo{display:inline-flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:none}
+.logo h1{font:400 34px/1.2 Lobster,"Apple Chancery",cursive}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .intro{font:500 clamp(21px,2.6vw,28px)/1.3 "Space Grotesk","Noto Sans KR",sans-serif;max-width:34ch;margin:6px 0 26px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -162,7 +162,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <body>
 <div class="app">
 <header><div class="wrap">
-  <a class="logo" href="#home" aria-label="QCOJ 홈"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--g)"/><path d="M9 17.5l5 5 11-11" fill="none" stroke="var(--gi)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 style="font:inherit">QCOJ</h1></a>
+  <a class="logo" href="#home" aria-label="Junbae 홈"><h1>Junbae</h1></a>
   <nav class="scroll" aria-label="주요 메뉴">
     <a href="#home">홈</a>
     <a href="#tools">QC 분석도구</a>
