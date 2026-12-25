@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Junbae</title>
 <meta name="claude:search" content="Junbae는 품질관리(QC) 실무용 계산 도구와 기법 모음이다. 왼쪽 메뉴의 QC 분석도구(공정능력, 관리도, AQL 샘플링, 시그마, Gage R&amp;R), QC 7가지 수법(체크시트 탭 집계, 파레토도, 특성요인도, 산점도, 층별 등), 계수표·공식에서 데이터를 붙여넣거나 칸을 눌러 계산하고 판정한다. 흰 바탕과 초록 강조색의 카드형 도구 사이트.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<!-- 외부 접속 차단: 이 페이지는 파일 하나로만 동작하고, 어디에도 데이터를 보내거나 받지 않는다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
-:root{color-scheme:light dark;
+/* 로고 "Junbae" 여섯 글자만 담은 Lobster (SIL OFL 1.1) */
+@font-face{font-family:Lobster;src:url(data:font/woff2;base64,d09GMgABAAAAAAW8AA0AAAAACpgAAAVqAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGx4cgRIGYABcEQgKiiCIJgsaAAE2AiQDMAQgBYQ8ByAbnwjIxIf/TvtzJ54JVHhaJymIFMYCSh66pLPNs75WePPD/UzXPpu38Jpntrf1W2Ve4QZ6yc3fLpsCB3agkeB223IuldCJaBAL0Ce3PhAANJxxH5KeaSyDGHx0Do47agi2HtHg5bStk0b3AauveeyATgkU2klfd2czxOolCs4QfjsXYlBIBh9iSECDmQDFdgQNntmvMZNngz2gnIY3ZOC+fPAggBAi8KkSMgwBQJmoKmHKOzeQBoQSfy5eATbyIjw6J78oBZfAYhzvL04I8P4i/wBkZYr+l9R/LbLBgxQABi0iASYf2SjP4nAhWOSiBe0YwLgRgmdG86Hcz9wpbgu3iVvFLTFctGkmIBwHRYNSkbMHoAEbOQRuylPJyj8GCaitmVyV+Kr4fA+pwU2uUthLdF4ucluJr+cUxUR56xTpxH+vBu09SGbtoU27MHO3DXbRpj1klpUx38fMS9HnLoG27CGz9jLm3Zi5i342Qr6TbtfY79hBm87BS84z5rNHPRstFsxcDdMDMstqZZg6i4W+PnJ/lvk04MlULcNMxnzVjbFYaNMD130W2vrQrTIgaLF2M89GznSqrSzbe5IxY6bFQlutVmg4QpuOacuW5meW4LszfVXbYE1jLPS3MofSJkvZzyNk1tatdhsfL77kXEXXMuxTxvwYMy3sqk32A+aLQYHbrj8hs9xqozFfvAKh5TXtUtxvuJsx2x06R5ueuOKiqDYw5rsGlOzK8uw2PULjyh8O05PZv47y6F9uymu/uH7yVVxb8lBxbYm/k9Pzi/vdnPu1NuftlPQNfpizzef2AXkJ0eEHdV5zZmxdrtMzC9I16gyNulytKVOj/oHRmByZUhht6NKry13XKN3zXD2XONpTy46su53qmDNY5P0dFWkMT+6auDW3xG/5dYfJE6aMw+95+aW5sVvGDhXrptiJtg1nlSaqDDrnOaf1Xr19xih9oPFWZmhIdZN8YdDPsmgbv6Q6z9mhoXdtkCzISk1w7el5uVQT9NOhWPX4vRnh6yYPtlQ0RRjdRkf4nXRQZHdFfjIwgRFIFxQbSzIitk+a2DDQFJ1U3x191IUOUftEGkOeeAyc2uZDUoP8cnQ6B6/0afJCGATRycE2yzbbjpal2YR5OY4+lZY83P1ieKtdWtjJGBdZ5pXpd1RaG1vXWGe9V39Tbji898Y7TEhLHs4qDZTpXJ2nn0pLHs4qTVRpWVvnL0/qvXr7jFGGoALbXF9f/J6XX5obu2XsULFuip1o23C2f6FlbeVjKqf66Nja+Lqq6kynpLHf10Zcmuj8aYXj0iW+GMi5H9QzfbqyAB4CLqTbw35eyVUDWCswyPz7lb8pQ58G6N2Ng9cPdfciymH11AbLpUZF/CuxiPfXp+SI3QbFedhtaOD/8P9thbI5imqWykBd2wgLfv0//P/fhLIKJCjl6QF8PTPKHipKzr0g57h3ZCb3grzjviHvuLfkKfeCDHDPyQ3uG3KXe2tMTIr5EGESRK6Q/xwQo6NS2vkSEf6Ib+5Qw833gEzRL3B5CIeJy4cr+rgCOKKEK4Qrwg1yfArQhbEYiyHEIghBGINWjEY3hjAWmIEYM/s+BGIQo9GJIBQiE0YYMYgWjMFYtGM0AlCCdnRiHPrQjNGo+AJGvzWIAbAIRSBCEIxgFMYuUPkocchBPoqQgrgwSzwtoWZIg+AQJuWCnTkCD2owcRZl6EI7WD6HFWE0BtGDdrQq+1MwrsWu7KtjwMJvtMxjRLAT3aR/HFoW17diEP0IQjf6MYRm9PEKdyMo3OSAfDBzlMbHQgd/sJjgSj02OIY2jG+jbWCVmlkUoBn97Cd5iKAHAv+yyulm3HGEYgMAAA==) format("woff2")}
+:root{color-scheme:light dark;--font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",Arial,sans-serif;
 --bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e6f1ec);--mut:light-dark(#5b6160,#9db3a9);
 --g:light-dark(#00a862,#1fc77f);--gi:light-dark(#ffffff,#04130b);--mist:light-dark(#eafaf2,#0f2a1e);
 --rule:light-dark(#dfe5e2,#1f3a2e);--bad:light-dark(#d93a3f,#ff6b6f);--field:light-dark(#ffffff,#0b1d15)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big,.fig b{font-family:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;font-weight:500}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip}
+h1,h2,h3,.big,.fig b{font-family:var(--font);font-weight:600}
 h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
 h3{font-size:19px;margin:0 0 8px}
@@ -32,7 +33,7 @@ header .wrap{display:flex;flex-direction:column;gap:22px}
 .logo{display:inline-flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:none}
 .logo h1{font:400 34px/1.2 Lobster,"Apple Chancery",cursive}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.intro{font:500 clamp(21px,2.6vw,28px)/1.3 "Space Grotesk","Noto Sans KR",sans-serif;max-width:34ch;margin:6px 0 26px}
+.intro{font:500 clamp(21px,2.6vw,28px)/1.3 var(--font);max-width:34ch;margin:6px 0 26px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
@@ -49,7 +50,7 @@ nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px;counter-reset:f}
 .flow a{display:block;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;color:var(--ink);text-decoration:none;counter-increment:f}
 .flow a:hover{border-color:var(--g)}
-.flow a b{display:block;font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-weight:500;font-size:18px}
+.flow a b{display:block;font-family:var(--font);font-weight:500;font-size:18px}
 .flow a b::before{content:counter(f) "단계  ";color:var(--g);font-size:14px}
 .flow span{color:var(--mut);font-size:14px}
 .use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px;background:var(--mist);border-radius:14px;padding:18px 22px;margin:0 0 28px;max-width:1000px}
@@ -59,7 +60,7 @@ nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.six{grid-template-columns:minmax(0,1fr)}}
-.six textarea{min-height:110px;font-family:Inter,"Noto Sans KR",sans-serif;font-size:15px}
+.six textarea{min-height:110px;font-family:var(--font);font-size:15px}
 #fb-form{max-width:none;margin-bottom:8px}
 .cs-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .cs-bar input{flex:1 1 240px;width:auto;font-weight:600;font-size:18px}
@@ -80,7 +81,7 @@ button[aria-pressed=true]{background:var(--bad);color:#fff;border-color:var(--ba
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .cs-ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin-top:8px}
 @media(max-width:600px){.cs-ed{grid-template-columns:minmax(0,1fr)}}
-.cs-ed textarea{min-height:170px;font-family:Inter,"Noto Sans KR",sans-serif}
+.cs-ed textarea{min-height:170px;font-family:var(--font)}
 .presets{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1;align-items:center}
 @media(prefers-reduced-motion:reduce){.cs-g button:active{transform:none}}
 .card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:14px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
@@ -91,6 +92,17 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 24px;font-size:15px;counter-reset:st}
 .steps span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;background:var(--mist);border-radius:99px;counter-increment:st}
 .steps span::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g);color:var(--gi);font-weight:600;font-size:13px}
+.outbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 10px}
+.outbar .pri,#theme .pri{background:var(--g);color:var(--gi);border-color:var(--g);font-weight:600}
+.osel{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;white-space:nowrap}.osel select{width:auto;margin:0;min-height:44px}
+.outbar button:disabled{opacity:.45;cursor:default}
+.outbar details{flex:1 0 100%}
+.pv{max-width:720px;border:1px solid var(--rule);background:#fff}.pv svg{display:block;width:100%;height:auto}.pv p{padding:12px;margin:0;color:#444}
+#theme{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--rule);border-radius:14px;background:var(--bg);color:var(--ink);padding:22px}
+#theme::backdrop{background:#0009}#theme h2{margin:0 0 4px}#theme form{display:block;margin:0 0 0 auto;padding:0}
+.th-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}.th-grid label{margin:0}.th-grid .wide{grid-column:1/-1}.th-grid input,.th-grid select{width:100%}.th-grid input[type=color]{height:44px;padding:4px}
+.th-btn{display:flex;flex-wrap:wrap;gap:8px}
+.clearbg .pv{background:repeating-conic-gradient(#d9d9d9 0 25%,#fff 0 50%) 0 0/18px 18px}
 .back{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-weight:500}
 .back:hover{color:var(--g)}
 .gr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin-top:8px}
@@ -113,12 +125,12 @@ section[data-view]{display:none}section[data-view].on{display:block}
 form{display:grid;gap:14px}
 label{display:grid;gap:5px;font-size:14px;font-weight:500}
 label small,.hint{font-weight:400;color:var(--mut);font-size:13px}
-input,select,textarea{font:16px Inter,"Noto Sans KR",sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
-textarea{font-family:"Space Grotesk",ui-monospace,monospace;min-height:220px;resize:vertical;line-height:1.45}
+input,select,textarea{font:16px var(--font);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{font-family:Consolas,ui-monospace,var(--font);min-height:220px;resize:vertical;line-height:1.45}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-button{font:500 15px Inter,"Noto Sans KR",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button{font:500 15px var(--font);min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--g)}
 .hero{background:var(--g);color:var(--gi);border-radius:14px;padding:clamp(18px,2.5vw,28px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end}
 .hero .k{font-size:15px;opacity:.9}
@@ -131,7 +143,7 @@ button:hover{border-color:var(--g)}
 .fig b{font-size:22px}
 .fig.hi b{color:var(--g)}
 svg.ch{display:block;width:100%;margin-top:14px;overflow:visible}
-svg text{font:13px Inter,"Noto Sans KR",sans-serif;fill:var(--mut)}
+svg text{font:13px var(--font);fill:var(--mut)}
 .cap{font-size:14px;color:var(--mut);margin:6px 0 0}
 .err{color:var(--bad);font-weight:500}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -149,7 +161,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .lr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 40px}
 .ref article{border-top:2px solid var(--ink);padding-top:14px}
-.fx{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-size:17px;background:var(--mist);border-radius:8px;padding:10px 14px;margin:6px 0 10px;line-height:1.7}
+.fx{font-family:var(--font);font-size:17px;background:var(--mist);border-radius:8px;padding:10px 14px;margin:6px 0 10px;line-height:1.7}
 .ref ol,.ref ul{padding-left:1.2em;margin:0}.ref li{margin-bottom:4px}
 .tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;background:var(--mist);color:var(--g);font-weight:600;margin-left:4px}
 .mt{margin-top:22px}
@@ -189,7 +201,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
       <div class="chips"><span>파레토</span><span>피쉬본</span><span>산점도</span><span>체크시트</span><span>층별</span><span>히스토그램</span><span>관리도</span></div>
     </a>
     <a class="card hc" href="#formulas">
-      <svg viewBox="0 0 240 86" aria-hidden="true"><rect x="40" y="6" width="160" height="76" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-opacity=".35"/><rect x="40" y="6" width="160" height="18" rx="6" fill="var(--g)" opacity=".85"/><path d="M40 43H200M40 62H200M80 24V82M120 24V82M160 24V82" stroke="var(--ink)" stroke-opacity=".2"/><text x="60" y="58" text-anchor="middle" style="font:600 16px 'Space Grotesk',sans-serif;fill:var(--ink)">A₂</text><text x="100" y="58" text-anchor="middle" style="font:600 16px 'Space Grotesk',sans-serif;fill:var(--ink)">d₂</text><text x="140" y="58" text-anchor="middle" style="font:600 16px 'Space Grotesk',sans-serif;fill:var(--ink)">D₄</text><text x="180" y="58" text-anchor="middle" style="font:600 16px 'Space Grotesk',sans-serif;fill:var(--ink)">Cpk</text></svg>
+      <svg viewBox="0 0 240 86" aria-hidden="true"><rect x="40" y="6" width="160" height="76" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-opacity=".35"/><rect x="40" y="6" width="160" height="18" rx="6" fill="var(--g)" opacity=".85"/><path d="M40 43H200M40 62H200M80 24V82M120 24V82M160 24V82" stroke="var(--ink)" stroke-opacity=".2"/><text x="60" y="58" text-anchor="middle" style="font:600 16px var(--font);fill:var(--ink)">A₂</text><text x="100" y="58" text-anchor="middle" style="font:600 16px var(--font);fill:var(--ink)">d₂</text><text x="140" y="58" text-anchor="middle" style="font:600 16px var(--font);fill:var(--ink)">D₄</text><text x="180" y="58" text-anchor="middle" style="font:600 16px var(--font);fill:var(--ink)">Cpk</text></svg>
       <h3>계수표 · 공식</h3>
       <p class="what">필요할 때 찾아보는 기준표</p>
       <div class="chips"><span>관리도 계수</span><span>Cpk 등급</span><span>판정 규칙</span><span>AQL 전환</span></div>
@@ -229,7 +241,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
       <span class="go">열기 →</span>
     </a>
     <a class="card" href="#sigma">
-      <svg viewBox="0 0 240 86" aria-hidden="true"><g fill="var(--g)"><rect x="24" y="8" width="190" height="10" rx="3" opacity=".25"/><rect x="24" y="24" width="150" height="10" rx="3" opacity=".4"/><rect x="24" y="40" width="108" height="10" rx="3" opacity=".6"/><rect x="24" y="56" width="66" height="10" rx="3" opacity=".8"/><rect x="24" y="72" width="26" height="10" rx="3"/></g><text x="220" y="82" text-anchor="end" style="font:600 20px 'Space Grotesk',sans-serif;fill:var(--ink)">6σ</text></svg>
+      <svg viewBox="0 0 240 86" aria-hidden="true"><g fill="var(--g)"><rect x="24" y="8" width="190" height="10" rx="3" opacity=".25"/><rect x="24" y="24" width="150" height="10" rx="3" opacity=".4"/><rect x="24" y="40" width="108" height="10" rx="3" opacity=".6"/><rect x="24" y="56" width="66" height="10" rx="3" opacity=".8"/><rect x="24" y="72" width="26" height="10" rx="3"/></g><text x="220" y="82" text-anchor="end" style="font:600 20px var(--font);fill:var(--ink)">6σ</text></svg>
       <h3>시그마 · DPMO</h3>
       <p class="what">결점 비율을 시그마 수준으로 바꿔 서로 다른 공정을 같은 잣대로 비교합니다.</p>
       <b class="k">이럴 때</b>
@@ -406,7 +418,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     </form>
     <div>
       <div class="hero" id="aql-hero"></div>
-      <div class="scroll mt"><table class="stack" id="aql-table"></table></div>
+      <div class="scroll mt" id="aql-tw"><table class="stack" id="aql-table"></table></div>
       <p class="cap">화살표(↓↑) 칸은 표의 규칙대로 아래·위의 첫 샘플링 방식을 적용해 시료크기가 바뀝니다. 시료크기가 로트 크기 이상이면 전수검사합니다. AQL 10 초과는 100단위당 결점수 기준입니다. 공식 판정 전에는 표준 원문 표 2-A와 대조하세요.</p>
     </div>
   </div>
@@ -485,7 +497,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <div class="six"><label>사람 (Man)<textarea id="fb-0" spellcheck="false" rows="4"></textarea></label><label>기계 (Machine)<textarea id="fb-1" spellcheck="false" rows="4"></textarea></label><label>재료 (Material)<textarea id="fb-2" spellcheck="false" rows="4"></textarea></label><label>방법 (Method)<textarea id="fb-3" spellcheck="false" rows="4"></textarea></label><label>측정 (Measurement)<textarea id="fb-4" spellcheck="false" rows="4"></textarea></label><label>환경 (Environment)<textarea id="fb-5" spellcheck="false" rows="4"></textarea></label></div>
     <div class="btns"><button type="button" id="fb-sample">예시 데이터</button><button type="button" id="fb-clear">비우기</button><span class="hint" style="align-self:center">예시 데이터가 들어 있어요.</span></div>
   </form>
-  <div class="scroll mt"><svg id="fb-svg" role="img" aria-label="특성요인도" style="display:block"></svg></div>
+  <div class="scroll mt" id="fb-wrap"><svg id="fb-svg" role="img" aria-label="특성요인도" style="display:block"></svg></div>
 </div></section>
 
 <section data-view="scatter" class="band"><div class="wrap">
@@ -520,7 +532,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <button type="button" id="cs-pareto">파레토로 보내기</button>
     <button type="button" id="cs-reset">초기화</button>
   </div>
-  <div class="scroll"><table class="cs-g" id="cs-table"></table></div>
+  <div class="scroll" id="cs-tw"><table class="cs-g" id="cs-table"></table></div>
   <p class="cap" id="cs-sum"></p>
   <p class="hint" id="cs-ex">예시 숫자가 들어 있어요. 초기화를 누르면 0부터 셉니다.</p>
   <details class="mt" id="cs-edit">
@@ -630,6 +642,18 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 </div>
 </div>
 
+<dialog id="theme" aria-labelledby="th-title"><h2 id="th-title">출력 테마</h2>
+<p class="hint">모든 도구의 PPT 이미지에 똑같이 적용되고, 이 PC에만 저장돼요.</p>
+<div class="th-grid">
+<label>주요 색상<input type="color" data-t="main"></label><label>보조 색상<input type="color" data-t="sub"></label>
+<label>글자 색상<input type="color" data-t="ink"></label><label>경고 색상<input type="color" data-t="bad"></label>
+<label>글자 크기 (pt)<input type="number" data-t="pt" min="8" max="24" step="1"></label><label>선 굵기 (pt)<input type="number" data-t="lw" min="0.5" max="5" step="0.25"></label>
+<label class="wide">글꼴<select data-t="font"><option value="Malgun Gothic">맑은 고딕</option><option value="NanumGothic">나눔고딕</option><option value="Gulim">굴림</option><option value="Dotum">돋움</option><option value="Batang">바탕</option><option value="Apple SD Gothic Neo">Apple SD 산돌고딕 Neo</option><option value="Arial">Arial</option></select><span class="hint" id="th-font-note"></span></label>
+</div>
+<div class="pv" id="th-pv"></div>
+<p class="hint" id="th-say" role="status"></p>
+<div class="th-btn"><button type="button" id="th-export">파일로 내보내기</button><button type="button" id="th-import">파일 불러오기</button><button type="button" id="th-reset">기본값</button><form method="dialog"><button class="pri">닫기</button></form></div>
+<input type="file" id="th-file" accept=".json,application/json" hidden></dialog>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -705,55 +729,249 @@ S.cc=Object.assign({type:'xr',data:{}},S.cc);
 S.aql=Object.assign({lot:'5000',level:'II',rows:{cr:'',ma:'1.0',mi:'2.5'},found:{cr:'0',ma:'3',mi:'8'}},S.aql);
 S.sg=Object.assign({def:'38',units:'1200',opp:'12',level:'4.5'},S.sg);
 
-/* SVG 차트 */
-const ro=new ResizeObserver(es=>{for(const e of es){const s=e.target;if(s._d&&s.clientWidth!==s._w)s._d(s,s._o)}});
+/* ===== 공통 그리기 =====
+   도구는 Pen에 "무엇을 그릴지"(글자·선·사각형·점)만 적는다. 색은 역할 이름(ink, main, sub, bad, on)으로 쓴다.
+   같은 부품 목록을 화면 SVG, 출력용 SVG/PNG가 함께 쓴다. 나중에 .pptx 도형으로 바꿀 때도 p.it 목록을 그대로 읽으면 된다. */
+const esc=v=>String(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FONTS="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',Arial,sans-serif";
+const mctx=document.createElement('canvas').getContext('2d');
+class Pen{
+ constructor(fs,lw,font=FONTS){this.fs=fs;this.lw=lw;this.font=font;this.it=[]}
+ wid(s,fs=this.fs,bold){mctx.font=`${bold?700:400} ${fs}px ${this.font}`;return mctx.measureText(s).width}
+ cut(s,w,fs,bold){s=String(s);if(this.wid(s,fs,bold)<=w)return s;while(s&&this.wid(s+'…',fs,bold)>w)s=[...s].slice(0,-1).join('');return s+'…'}
+ wrap(s,w,fs,bold){const out=[];let cur='';
+  for(const word of String(s).split(/\s+/)){const t=cur?cur+' '+word:word;if(this.wid(t,fs,bold)<=w){cur=t;continue}
+   if(cur)out.push(cur);cur='';for(const ch of word){if(cur&&this.wid(cur+ch,fs,bold)>w){out.push(cur);cur=''}cur+=ch}}
+  if(cur)out.push(cur);return out}
+ text(x,y,s,o={}){this.it.push({t:'text',x,y,s:String(s),fs:this.fs,c:'ink',a:'start',...o})}
+ line(pts,o={}){this.it.push({t:'line',pts,c:'ink',w:this.lw,...o})}
+ poly(pts,o={}){this.it.push({t:'poly',pts,c:'ink',...o})}
+ rect(x,y,w,h,o={}){this.it.push({t:'rect',x,y,w:Math.max(0,w),h:Math.max(0,h),c:'main',...o})}
+ dot(x,y,r,o={}){this.it.push({t:'dot',x,y,r,c:'ink',...o})}
+}
+const SCREEN={ink:'var(--ink)',main:'var(--g)',sub:'var(--mut)',bad:'var(--bad)',on:'var(--gi)'};
+function toSVG(p,pal){
+ const n=v=>+v.toFixed(2),op=o=>o.op!=null?`;opacity:${o.op}`:'',P=a=>a.map((q,i)=>(i?'L':'M')+n(q[0])+' '+n(q[1])).join('');
+ return p.it.map(o=>{const c=pal[o.c]||o.c;
+  if(o.t==='text')return`<text ${o.rot?`transform="translate(${n(o.x)} ${n(o.y)}) rotate(${o.rot})"`:`x="${n(o.x)}" y="${n(o.y)}"`} text-anchor="${o.a}" style="font:${o.b?700:400} ${n(o.fs)}px ${p.font};fill:${c}${op(o)}">${esc(o.s)}</text>`;
+  if(o.t==='line')return`<path d="${P(o.pts)}" style="fill:none;stroke:${c};stroke-width:${n(o.w)};stroke-linejoin:round${o.dash?`;stroke-dasharray:${n(o.w*3)} ${n(o.w*2.4)}`:''}${op(o)}"/>`;
+  if(o.t==='poly')return`<path d="${P(o.pts)}Z" style="fill:${c}${op(o)}"/>`;
+  if(o.t==='rect')return`<rect x="${n(o.x)}" y="${n(o.y)}" width="${n(o.w)}" height="${n(o.h)}" rx="${n(o.r||0)}" style="fill:${c}${op(o)}"/>`;
+  return`<circle cx="${n(o.x)}" cy="${n(o.y)}" r="${n(o.r)}" style="fill:${c}${op(o)}"/>`}).join('');
+}
+/* 화면에 그리기: 폭이 바뀌면 다시 그린다 */
+const ro=new ResizeObserver(es=>{for(const e of es){const h=e.target;if(h._d&&h.clientWidth!==h._w)h._d()}});
+function paint(svg,draw,o,H=260,minW=0){
+ const host=minW?svg.parentElement:svg;host._d=()=>paint(svg,draw,o,H,minW);if(!host._ob){host._ob=1;ro.observe(host)}
+ host._w=host.clientWidth;if(!host._w||!o){svg.innerHTML='';return}
+ const W=Math.max(minW,host._w),p=new Pen(13,2);draw(p,{x:0,y:0,w:W,h:H},o);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);if(minW)svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=toSVG(p,SCREEN);
+}
 const tick=(lo,hi,n)=>{const st=(hi-lo)/n;const p=10**Math.floor(Math.log10(st));const m=[1,2,2.5,5,10].find(m=>m*p>=st)*p;const out=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-12;v+=m)out.push(+v.toFixed(10));return{out,d:Math.max(0,-Math.floor(Math.log10(m))+(m/p===2.5?1:0))}};
 
-function lc(svg,o){
- svg._o=o;svg._d=lc;if(!svg._ob){ro.observe(svg);svg._ob=1}
- const W=svg._w=svg.clientWidth;if(!W||!o){svg.innerHTML='';return}
- const H=230,L=8,R=92,T=12,B=30,N=o.pts.length;
+/* 관리도 한 장 */
+function dLC(p,b,o){
+ const{fs,lw}=p,N=o.pts.length,labs=[['UCL',o.ucl[N-1]],['CL',o.cl],['LCL',o.lcl[N-1]]].filter(l=>Number.isFinite(l[1])).map(l=>({t:l[0],s:`${l[0]} ${fx(l[1],o.d)}`,v:l[1]}));
+ const L=b.x+fs*.6,R=b.x+b.w-Math.max(...labs.map(l=>p.wid(l.s)))-fs*.9,T=b.y+fs*2,B=b.y+b.h-fs*2;
  const all=[...o.pts,...o.ucl,...o.lcl,o.cl].filter(Number.isFinite);let lo=Math.min(...all),hi=Math.max(...all);const pd=(hi-lo)*.08||1;lo-=pd;hi+=pd;
- const dx=N>1?(W-L-R)/(N-1):0,X=i=>L+(N>1?i*dx:(W-L-R)/2),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
- const step=a=>a.every(v=>v===a[0])?`M${L} ${Y(a[0])}H${W-R}`:a.map((v,i)=>`${i?'L':'M'}${Math.max(L,X(i)-dx/2)} ${Y(v)}H${Math.min(W-R,X(i)+dx/2)}`).join('');
- const k=Math.max(1,Math.ceil(N/((W-L-R)/34)));
- let g=`<text x="${L}" y="${T-2}" style="fill:var(--ink);font-weight:600">${o.name}</text>`;
- g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--rule)"/>`;
- for(let i=0;i<N;i+=k)g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${i+1+(o.off||0)}</text>`;
- const lim=[['UCL',o.ucl],['LCL',o.lcl]].filter(([,a])=>a.some(Number.isFinite));
- for(const[,a]of lim)g+=`<path d="${step(a)}" fill="none" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.2" opacity=".7"/>`;
- g+=`<path d="M${L} ${Y(o.cl)}H${W-R}" stroke="var(--g)" stroke-width="1.6"/>`;
- g+=`<path d="${o.pts.map((v,i)=>`${i?'L':'M'}${X(i)} ${Y(v)}`).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`;
- o.pts.forEach((v,i)=>{const b=o.flags.has(i);g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${b?5.5:3}" fill="${b?'var(--bad)':'var(--ink)'}"/>`});
- const labs=[['UCL',o.ucl[N-1]],['CL',o.cl],['LCL',o.lcl[N-1]]].filter(l=>Number.isFinite(l[1])).map(l=>({t:l[0],v:l[1],y:Y(l[1])}));
- for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
- labs.forEach(l=>g+=`<text x="${W-R+8}" y="${l.y+4}" style="fill:${l.t==='CL'?'var(--g)':'var(--ink)'}">${l.t} ${fx(l.v,o.d)}</text>`);
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g;
+ const dx=N>1?(R-L)/(N-1):0,X=i=>N>1?L+i*dx:(L+R)/2,Y=v=>T+(hi-v)/(hi-lo)*(B-T);
+ p.text(b.x,b.y+fs*1.1,o.name,{b:1});
+ p.line([[L,B],[R,B]],{w:lw*.5,op:.3});
+ const k=Math.max(1,Math.ceil(N/((R-L)/(fs*2.6))));for(let i=0;i<N;i+=k)p.text(X(i),B+fs*1.5,i+1+(o.off||0),{a:'middle',op:.65});
+ for(const a of[o.ucl,o.lcl])if(a.some(Number.isFinite))p.line(a.every(v=>v===a[0])?[[L,Y(a[0])],[R,Y(a[0])]]:a.flatMap((v,i)=>[[Math.max(L,X(i)-dx/2),Y(v)],[Math.min(R,X(i)+dx/2),Y(v)]]),{w:lw*.65,dash:1,c:'sub'});
+ p.line([[L,Y(o.cl)],[R,Y(o.cl)]],{c:'main',w:lw*.85});
+ p.line(o.pts.map((v,i)=>[X(i),Y(v)]),{w:lw*.75});
+ const r=Math.min(fs*.24,dx?dx*.32:9);o.pts.forEach((v,i)=>{const f=o.flags.has(i);p.dot(X(i),Y(v),f?r*1.8:r,{c:f?'bad':'ink'})});
+ labs.forEach(l=>l.y=Y(l.v));for(let i=1;i<labs.length;i++)labs[i].y=Math.max(labs[i].y,labs[i-1].y+fs*1.15);
+ labs.forEach(l=>p.text(R+fs*.6,l.y+fs*.35,l.s,{c:l.t==='CL'?'main':'ink'}));
+}
+/* 관리도 두 장: 낮은 틀이면 나란히, 높은 틀이면 위아래 */
+function dCC(p,b,{main,sub}){
+ if(!sub)return dLC(p,b,main);const g=p.fs*1.2;
+ if(b.h<p.fs*22){const w=(b.w-g)/2;dLC(p,{...b,w},main);dLC(p,{...b,x:b.x+w+g,w},sub)}
+ else{const h=(b.h-g)*.56;dLC(p,{...b,h},main);dLC(p,{...b,y:b.y+h+g,h:b.h-g-h},sub)}
 }
 
-function hg(svg,o){
- svg._o=o;svg._d=hg;if(!svg._ob){ro.observe(svg);svg._ob=1}
- const W=svg._w=svg.clientWidth;if(!W||!o){svg.innerHTML='';return}
- const H=270,L=8,R=8,T=30,B=30,{x,lsl,usl,t,mu,sw,so}=o,N=x.length;
+/* 히스토그램 */
+function dHist(p,b,{x,lsl,usl,t,mu,sw,so}){
+ const{fs,lw}=p,N=x.length,L=b.x+fs*.5,R=b.x+b.w-fs*.5,T=b.y+fs*2.1,B=b.y+b.h-fs*2;
  const k=Math.min(20,Math.max(5,Math.ceil(Math.sqrt(N)))),mn=Math.min(...x),mx=Math.max(...x),w=(mx-mn)/k||1;
  const bins=Array(k).fill(0);x.forEach(v=>bins[Math.min(k-1,Math.floor((v-mn)/w))]++);
- const ss=[sw,so].filter(s=>Number.isFinite(s)&&s>0);
- const ext=[mn,mx,lsl,usl,t,...ss.flatMap(s=>[mu-3.2*s,mu+3.2*s])].filter(Number.isFinite);
- let lo=Math.min(...ext),hi=Math.max(...ext);const pd=(hi-lo)*.04;lo-=pd;hi+=pd;
- const X=v=>L+(v-lo)/(hi-lo)*(W-L-R);
- const ym=Math.max(...bins,...ss.map(s=>N*w*pdf(mu,mu,s)))*1.08,Y=v=>H-B-v/ym*(H-T-B);
- let g='';
- bins.forEach((c,i)=>{if(c)g+=`<rect x="${X(mn+i*w)+1}" y="${Y(c)}" width="${Math.max(1,X(mn+(i+1)*w)-X(mn+i*w)-2)}" height="${H-B-Y(c)}" fill="var(--mist)" stroke="var(--g)" stroke-opacity=".35"/>`});
- const curve=(s,dash,lab)=>{let d='';for(let j=0;j<=160;j++){const v=lo+(hi-lo)*j/160;d+=`${j?'L':'M'}${X(v).toFixed(1)} ${Y(N*w*pdf(v,mu,s)).toFixed(1)}`}
-  const lv=mu+(dash?-1.25:1.25)*s;return `<path d="${d}" fill="none" stroke="${dash?'var(--ink)':'var(--g)'}" stroke-width="2" ${dash?'stroke-dasharray="6 4"':''}/><text x="${X(lv)+(dash?-6:6)}" y="${Y(N*w*pdf(lv,mu,s))-6}" text-anchor="${dash?'end':'start'}" style="fill:${dash?'var(--ink)':'var(--g)'};font-weight:600">${lab}</text>`};
- if(Number.isFinite(sw)&&sw>0)g+=curve(sw,0,'군내');
- if(Number.isFinite(so)&&so>0)g+=curve(so,1,'전체');
- const tk=tick(lo,hi,Math.max(3,Math.floor(W/110)));
- g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--rule)"/>`;
- tk.out.forEach(v=>g+=`<text x="${X(v)}" y="${H-10}" text-anchor="middle">${v.toFixed(tk.d)}</text>`);
- [['LSL',lsl,'var(--bad)'],['USL',usl,'var(--bad)'],['목표',t,'var(--mut)']].forEach(([n,v,c])=>{if(Number.isFinite(v))g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T-6}" y2="${H-B}" stroke="${c}" stroke-width="2" ${n==='목표'?'stroke-dasharray="3 3"':''}/><text x="${X(v)}" y="${T-12}" text-anchor="middle" style="fill:${c};font-weight:600">${n}</text>`});
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g;
+ const ss=[sw,so].filter(s=>Number.isFinite(s)&&s>0),ext=[mn,mx,lsl,usl,t,...ss.flatMap(s=>[mu-3.2*s,mu+3.2*s])].filter(Number.isFinite);
+ let lo=Math.min(...ext),hi=Math.max(...ext);const pd=(hi-lo)*.04||1;lo-=pd;hi+=pd;
+ const X=v=>L+(v-lo)/(hi-lo)*(R-L),ym=Math.max(...bins,...ss.map(s=>N*w*pdf(mu,mu,s)))*1.08,Y=v=>B-v/ym*(B-T);
+ bins.forEach((c,i)=>{if(c)p.rect(X(mn+i*w)+1,Y(c),X(mn+(i+1)*w)-X(mn+i*w)-2,B-Y(c),{op:.25})});
+ const curve=(s,dash,lab)=>{const f=v=>N*w*pdf(v,mu,s),c=dash?'sub':'main',lv=mu+(dash?-1.25:1.25)*s;
+  p.line(Array.from({length:161},(_,j)=>{const v=lo+(hi-lo)*j/160;return[X(v),Y(f(v))]}),{c,dash});
+  p.text(X(lv)+(dash?-1:1)*fs*.5,Y(f(lv))-fs*.4,lab,{c,b:1,a:dash?'end':'start'})};
+ if(sw>0)curve(sw,0,'군내');if(so>0)curve(so,1,'전체');
+ p.line([[L,B],[R,B]],{w:lw*.5,op:.3});
+ const tk=tick(lo,hi,Math.max(3,Math.floor((R-L)/(fs*8))));tk.out.forEach(v=>p.text(X(v),B+fs*1.5,v.toFixed(tk.d),{a:'middle',op:.65}));
+ [['LSL',lsl,'bad'],['USL',usl,'bad'],['목표',t,'sub']].forEach(([n,v,c])=>{if(Number.isFinite(v)){p.line([[X(v),T-fs*.5],[X(v),B]],{c,dash:c==='sub'});p.text(X(v),T-fs*.9,n,{c,b:1,a:'middle'})}});
 }
+
+/* 파레토도 */
+function dPareto(p,b,{items:it,total}){
+ const{fs,lw}=p,n=it.length,tk=tick(0,total,4),L=b.x+Math.max(...tk.out.map(v=>p.wid(v)))+fs*.7,R=b.x+b.w-p.wid('100%')-fs*.7,T=b.y+fs*.8,bw=(R-L)/n;
+ const rot=Math.max(...it.map(d=>p.wid(d.k)))>bw*.94,lf=rot?Math.min(fs,bw*.6):fs,lw0=Math.max(...it.map(d=>p.wid(d.k,lf))),lim=b.h*.3/.643,B=b.y+b.h-(rot?Math.min(lw0,lim)*.643+fs*1.6:fs*2);
+ const Y=v=>B-v/total*(B-T),cx=i=>L+(i+.5)*bw;
+ tk.out.forEach(v=>p.text(L-fs*.5,Y(v)+fs*.35,v,{a:'end',op:.65}));
+ [0,20,40,60,80,100].forEach(v=>p.text(R+fs*.5,Y(v/100*total)+fs*.35,v+'%',{op:.65}));
+ it.forEach((d,i)=>{p.rect(cx(i)-bw*.4,Y(d.v),bw*.8,B-Y(d.v),{c:d.vital?'main':'sub',op:d.vital?1:.45,r:Math.min(2,bw*.1)});
+  rot?p.text(cx(i)+fs*.3,B+fs,p.cut(d.k,Math.min(lim,(cx(i)-b.x)/.766),lf),{a:'end',rot:-40,fs:lf}):p.text(cx(i),B+fs*1.5,d.k,{a:'middle'})});
+ p.line([[L,B],[R,B]],{w:lw*.5,op:.3});
+ p.line([[L,Y(total*.8)],[R,Y(total*.8)]],{c:'bad',dash:1,w:lw*.65});
+ p.line(it.map((d,i)=>[cx(i),Y(d.cum/100*total)]));it.forEach((d,i)=>p.dot(cx(i),Y(d.cum/100*total),Math.min(fs*.27,bw*.2)));
+}
+
+/* 특성요인도: 글자가 틀에 들어갈 때까지 줄을 바꾸고 크기를 줄인다 */
+const M6S=['사람','기계','재료','방법','측정','환경'];
+const fbCats=o=>o.c.map(t=>t.split('\n').map(v=>v.trim()).filter(Boolean));
+function dFish(p,b,o){
+ const cats=fbCats(o),lw=p.lw;let fs=p.fs,g;
+ for(;;fs*=.95){
+  const lh=fs*1.3,cap=fs*2,hw=Math.min(b.w*.21,fs*12),us=b.w-hw-fs*1.2,av=b.h-2*cap,sl=Math.min(av*.22,us*.1),cw=(us-sl-fs)/3,tw=cw-fs*1.5;
+  const ls=cats.map(a=>a.map(c=>p.wrap(c,tw,fs))),need=a=>a.length?sum(a.map(l=>l.length))*lh+(a.length+1)*fs*.35:lh;
+  const nT=Math.max(...ls.slice(0,3).map(need)),nB=Math.max(...ls.slice(3).map(need)),hT=av*Math.min(.65,Math.max(.35,nT/(nT+nB)));
+  g={lh,cap,hw,us,sl,cw,ls,hT,hB:av-hT};if((nT<=g.hT&&nB<=g.hB&&ls.flat().every(l=>l.length<3))||fs<6)break}
+ const{lh,cap,hw,us,sl,cw,ls,hT,hB}=g,yS=b.y+cap+hT,xE=b.x+us;
+ p.line([[b.x,yS],[xE,yS]],{w:lw*1.7});p.poly([[xE-1,yS-fs*.6],[xE+fs*.9,yS],[xE-1,yS+fs*.6]]);
+ const hf=fs*1.15,hl=p.wrap(o.head||'문제를 적으세요',hw-fs*1.4,hf,1),hh=Math.min(b.h,Math.max(hl.length*hf*1.35+fs*2,fs*6));
+ p.rect(b.x+b.w-hw,yS-hh/2,hw,hh,{r:fs*.6});hl.forEach((l,i)=>p.text(b.x+b.w-hw/2,yS+(i-(hl.length-1)/2)*hf*1.35+hf*.35,l,{a:'middle',b:1,fs:hf,c:'on'}));
+ ls.forEach((a,i)=>{const top=i<3,h=top?hT:hB,xe=b.x+sl+cw*(i%3+1),xs=xe-sl,ys=top?yS-h:yS+h;
+  p.line([[xs,ys],[xe,yS]],{w:lw*1.1,op:.75});p.text(xs,top?ys-fs*.6:ys+fs*1.4,M6S[i],{a:'middle',b:1,fs:hf,c:'main'});
+  const gap=(h-sum(a.map(l=>l.length))*lh)/(a.length+1);let y=top?ys:yS;
+  a.forEach(l=>{y+=gap;const cy=y+l.length*lh/2,px=xe-sl*Math.abs(yS-cy)/h;y+=l.length*lh;
+   p.line([[px-fs*.7,cy],[px,cy]],{c:'main'});l.forEach((s,j)=>p.text(px-fs,cy+(j-(l.length-1)/2)*lh+fs*.35,s,{a:'end',fs}))})});
+}
+
+/* 산점도 */
+function dScatter(p,b,{x,y,a,b:sl,xn,yn}){
+ const{fs,lw}=p,pad=(lo,hi)=>{const q=(hi-lo)*.06||1;return[lo-q,hi+q]},[x0,x1]=pad(Math.min(...x),Math.max(...x)),[y0,y1]=pad(Math.min(...y),Math.max(...y));
+ const T=b.y+fs*2,B=b.y+b.h-fs*3.6,ty=tick(y0,y1,Math.max(3,Math.min(6,Math.floor((B-T)/(fs*2.4))))),L=b.x+Math.max(...ty.out.map(v=>p.wid(v.toFixed(ty.d))))+fs*.8,R=b.x+b.w-fs*.5;
+ const X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>T+(y1-v)/(y1-y0)*(B-T),tx=tick(x0,x1,Math.max(3,Math.floor((R-L)/(fs*8))));
+ p.text(b.x,b.y+fs*1.1,p.cut(yn,b.w,fs,1),{b:1});p.text((L+R)/2,b.y+b.h-fs*.4,p.cut(xn,R-L,fs,1),{b:1,a:'middle'});
+ tx.out.forEach(v=>p.text(X(v),B+fs*1.5,v.toFixed(tx.d),{a:'middle',op:.65}));ty.out.forEach(v=>{p.text(L-fs*.5,Y(v)+fs*.35,v.toFixed(ty.d),{a:'end',op:.65});p.line([[L,Y(v)],[R,Y(v)]],{w:lw*.4,op:.12})});
+ p.line([[L,T],[L,B],[R,B]],{w:lw*.5,op:.3});
+ if(Number.isFinite(sl)){const q=[[x0,a+sl*x0],[x1,a+sl*x1]].map(([u,v])=>{const w=Math.min(y1,Math.max(y0,v));return[sl?(w-a)/sl:u,w]});p.line(q.map(([u,v])=>[X(u),Y(v)]),{c:'main',w:lw*1.2})}
+ x.forEach((v,i)=>p.dot(X(v),Y(y[i]),fs*.32,{op:.85}));
+}
+
+/* 표: head=[글자], rows=[[칸,...]], 칸은 글자 또는 {s,c,b}. 첫 칸은 왼쪽 맞춤, 틀에 맞게 글자를 줄인다 */
+function dTable(p,b,{head,rows,foot}){
+ const all=[head,...rows,...(foot?[foot]:[])],n=head.length,cell=v=>v&&typeof v==='object'?v:{s:v};let fs=p.fs,ws,rh;
+ for(;;fs*=.95){ws=head.map((_,j)=>Math.max(...all.map(r=>p.wid(cell(r[j]).s,fs,1)))+fs*1.2);rh=b.h/all.length;if((sum(ws)<=b.w&&rh>=fs*1.5)||fs<6)break}
+ const lim=b.w*.4;if(sum(ws)>b.w&&ws[0]>lim)ws[0]=lim;const k=b.w/sum(ws);if(k<1)ws=ws.map(w=>w*k);else{const ex=(b.w-sum(ws))/n;ws=ws.map(w=>w+ex)}
+ rh=Math.min(rh,fs*2.6);const X=ws.map((_,j)=>b.x+sum(ws.slice(0,j)));
+ all.forEach((r,i)=>{const y=b.y+i*rh,h=i===0,f=foot&&i===all.length-1;
+  if(h)p.rect(b.x,y,b.w,rh,{op:.14});
+  r.forEach((v,j)=>{const c=cell(v),bold=h||f||c.b;p.text(j?X[j]+ws[j]/2:X[0]+fs*.6,y+rh/2+fs*.35,p.cut(c.s,ws[j]-fs*.4,fs,bold),{fs,b:bold,a:j?'middle':'start',c:c.c||'ink'})});
+  p.line([[b.x,y+rh],[b.x+b.w,y+rh]],{w:p.lw*(h||(foot&&i===all.length-2)?.7:.35),op:h?.6:.25})});
+}
+/* 가로 막대: rows=[{k,v,s,c}], max=끝값, marks=[기준값], log=로그 눈금 */
+function dBars(p,b,{rows,max,marks=[],log}){
+ const fs=Math.min(p.fs,b.h/rows.length/1.5),mh=marks.length?fs*1.6:0,rh=Math.min((b.h-mh)/rows.length,fs*4.2),y0=b.y+mh;
+ const L=b.x+Math.max(...rows.map(r=>p.wid(r.k,fs,1)))+fs,R=b.x+b.w-Math.max(...rows.map(r=>p.wid(r.s,fs,1)))-fs;
+ const f=v=>log?Math.max(.01,(Math.log10(Math.max(v,.1))+1)/(Math.log10(max)+1)):Math.min(1,Math.max(0,v/max));
+ rows.forEach((r,i)=>{const y=y0+i*rh,bh=rh*.56;p.text(L-fs*.6,y+rh/2+fs*.35,r.k,{fs,a:'end',b:r.b});
+  p.rect(L,y+(rh-bh)/2,R-L,bh,{c:'sub',op:.14});p.rect(L,y+(rh-bh)/2,(R-L)*f(r.v),bh,{c:r.c||'main',op:r.op||1});p.text(R+fs*.6,y+rh/2+fs*.35,r.s,{fs,b:1})});
+ marks.forEach(m=>{const x=L+(R-L)*f(m);p.line([[x,y0],[x,y0+rows.length*rh]],{w:p.lw*.7,dash:1});p.text(x,b.y+fs,m+'%',{fs,a:'middle'})});
+}
+
+/* ===== 공통 출력 (PPT용 이미지) =====
+   새 도구를 붙이는 법: 결과를 계산한 뒤 out()을 한 번 부르면 복사·저장 버튼이 자동으로 생긴다.
+     out('tool-id','버튼을 놓을 자리 바로 뒤 요소의 id',{title,note,bad,stats:[[이름,값],...],draw:(pen,box,data)=>{...},data})
+     결과가 없으면 out(id,anchor,null)
+   draw는 box 안에만 그리고, 크기는 pen.fs(글자)·pen.lw(선)를 기준으로 잡는다. */
+/* PPT 16:9 슬라이드(1280×720) 기준. k = 글자 크기 비율, pad = 여백 */
+const SIZES={full:{n:'16:9 전체',w:1280,h:720,k:1,pad:48},half:{n:'좌우 절반',w:640,h:720,k:.86,pad:30},quarter:{n:'1/4',w:640,h:360,k:.7,pad:20}};
+const SCALE=2; // 화면 대비 2배 해상도
+const TH0={main:'#008a52',sub:'#64748b',ink:'#1c2421',bad:'#d0312d',font:'Malgun Gothic',pt:14,lw:1.5};
+let TH={...TH0};
+/* 파일이나 저장소에서 읽은 테마는 허용된 값만 받아들인다 */
+function cleanTheme(v){
+ const t={...TH0};if(!v||typeof v!=='object')return t;
+ for(const k of['main','sub','ink','bad'])if(/^#[0-9a-f]{6}$/i.test(v[k]))t[k]=v[k].toLowerCase();
+ if(typeof v.font==='string'){const f=v.font.replace(/[^\p{L}\p{N} _.\-]/gu,'').trim().slice(0,60);if(f)t.font=f}
+ const n=(k,lo,hi)=>{const x=Number(v[k]);if(v[k]!==''&&v[k]!=null&&Number.isFinite(x))t[k]=Math.min(hi,Math.max(lo,x))};n('pt',8,24);n('lw',.5,5);return t;
+}
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const palette=t=>({ink:t.ink,main:t.main,sub:t.sub,bad:t.bad,bg:'#ffffff',on:lum(t.main)>.35?'#111111':'#ffffff'});
+/* 출력 설정은 이 PC의 브라우저에만 저장한다 */
+const OKEY='qc-output-v1',OPT={size:'full',bg:'white'};
+try{const v=JSON.parse(localStorage.getItem(OKEY))||{};if(SIZES[v.size])OPT.size=v.size;if(v.bg==='clear')OPT.bg='clear';TH=cleanTheme(v.theme)}catch(e){}
+const saveOut=()=>{try{localStorage.setItem(OKEY,JSON.stringify({...OPT,theme:TH}))}catch(e){}};
+function setOut(o){Object.assign(OPT,o);saveOut();for(const k in OUT){OUT[k].el.querySelectorAll('[data-o]').forEach(e=>e.value=OPT[e.dataset.o]);OUT[k].say.textContent='';preview(OUT[k])}showBg()}
+/* 투명일 때 미리보기에 체크무늬를 깐다 (이미지에는 들어가지 않음) */
+const showBg=()=>document.documentElement.classList.toggle('clearbg',OPT.bg==='clear');showBg();
+/* 제목·핵심 수치·그림을 한 장으로 배치한 부품 목록 */
+function compose(o){
+ const{size,bg}=OPT,z=SIZES[size],small=z.h<400,fs=TH.pt*4/3*z.k,p=new Pen(fs,TH.lw*4/3*Math.max(.8,z.k),`'${TH.font}',${FONTS}`),x=z.pad,W=z.w-2*x;let y=z.pad;
+ const nc=o.bad?'bad':'main';
+ if(bg==='white')p.rect(0,0,z.w,z.h,{c:'bg'});
+ if(small){const ft=fs*1.35,t=p.cut(o.title,W*(o.note?.5:1),ft,1),tw=p.wid(t,ft,1);p.text(x,y+ft,t,{fs:ft,b:1});
+  if(o.note)p.text(x+W,y+ft,p.cut(o.note,W-tw-fs,fs,1),{a:'end',b:1,c:nc});y+=ft*1.55}
+ else{const ft=fs*1.75;p.text(x,y+ft*.85,p.cut(o.title,W,ft,1),{fs:ft,b:1});y+=ft*1.25;
+  if(o.note){const l=p.wrap(o.note,W,fs*1.1,1).slice(0,2);l.forEach((s,i)=>p.text(x,y+fs*(1.1+i*1.5),s,{fs:fs*1.1,b:1,c:nc}));y+=fs*(.6+l.length*1.5)}}
+ const st=(o.stats||[]).filter(a=>a&&a[1]!=='—').slice(0,z.w>1000?6:small?3:4);
+ if(st.length){const cw=W/st.length;
+  st.forEach(([k,v],i)=>{const cx=x+i*cw,w=cw-fs*.6;
+   if(small){const lk=p.cut(k,w*.5,fs*.85),kw=p.wid(lk,fs*.85);let f=fs*1.15;while(f>6&&p.wid(v,f,1)>w-kw-fs*.4)f*=.95;p.text(cx,y+fs,lk,{fs:fs*.85,op:.7});p.text(cx+kw+fs*.4,y+fs,v,{fs:f,b:1})}
+   else{let f=fs*1.5;while(f>6&&p.wid(v,f,1)>w)f*=.95;p.text(cx,y+fs*.9,p.cut(k,w,fs*.85),{fs:fs*.85,op:.7});p.text(cx,y+fs*2.6,v,{fs:f,b:1})}});
+  y+=fs*(small?1.6:3.3);p.line([[x,y],[x+W,y]],{w:p.lw*.4,op:.25});y+=fs*(small?.5:1)}
+ else y+=fs*.3;
+ o.draw(p,{x,y,w:W,h:z.h-z.pad-y},o.data);return{p,z};
+}
+function outSVG(o,px=1){const{p,z}=compose(o);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${z.w} ${z.h}" width="${z.w*px}" height="${z.h*px}">${toSVG(p,palette(TH))}</svg>`}
+/* PNG에 해상도(192dpi)를 적어 두면 파일로 넣었을 때 슬라이드 크기에 딱 맞는다 */
+async function withDPI(blob){
+ const b=new Uint8Array(await blob.arrayBuffer()),c=new Uint8Array(21),d=new DataView(c.buffer),ppm=Math.round(96*SCALE/.0254);
+ d.setUint32(0,9);c.set([112,72,89,115],4);d.setUint32(8,ppm);d.setUint32(12,ppm);c[16]=1;
+ let r=-1;for(let i=4;i<17;i++){r^=c[i];for(let k=0;k<8;k++)r=r>>>1^(r&1?0xEDB88320:0)}d.setUint32(17,~r>>>0);
+ return new Blob([b.slice(0,33),c,b.slice(33)],{type:'image/png'});
+}
+async function toPNG(o){
+ const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(outSVG(o,SCALE));await im.decode();
+ const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;cv.getContext('2d').drawImage(im,0,0);
+ return withDPI(await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('png')),'image/png')));
+}
+function saveFile(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+const outName=o=>`${o.title.normalize('NFC').replace(/[\\/:*?"<>|\s]+/g,'_')}_${SIZES[OPT.size].n.replace(/[\s/:]+/g,'-')}${OPT.bg==='clear'?'_투명':''}.png`;
+async function copyPNG(o){
+ const png=toPNG(o);png.catch(()=>{});
+ try{if(!navigator.clipboard?.write||!window.ClipboardItem)throw 0;await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);return'복사했어요. PowerPoint에서 Ctrl+V로 붙여넣으세요.'}
+ catch(e){saveFile(await png,outName(o));return'이 환경에서는 복사가 안 돼서 PNG 파일로 저장했어요.'}
+}
+const OUT={};
+function out(id,anchor,spec){
+ let t=OUT[id];
+ if(!t){t=OUT[id]={};const el=t.el=document.createElement('div');el.className='outbar';
+  el.innerHTML=`<label class="osel">PPT 크기<select data-o="size">${Object.entries(SIZES).map(([k,z])=>`<option value="${k}">${z.n}</option>`).join('')}</select></label><label class="osel">배경<select data-o="bg"><option value="white">흰색</option><option value="clear">투명</option></select></label><button type="button" class="pri" data-a="copy">이미지 복사</button><button type="button" data-a="save">PNG 저장</button><button type="button" data-a="theme">테마</button><span class="hint" role="status"></span><details><summary>PPT 이미지 미리보기</summary><div class="pv"></div></details>`;
+  $(anchor).before(el);t.say=el.querySelector('[role=status]');
+  el.addEventListener('click',async e=>{const a=e.target.closest('button')?.dataset.a;if(a==='theme')return openTheme(t);if(!a||!t.spec)return;t.say.textContent='만드는 중…';
+   try{if(a==='copy')t.say.textContent=await copyPNG(t.spec);if(a==='save'){saveFile(await toPNG(t.spec),outName(t.spec));t.say.textContent='PNG 파일로 저장했어요.'}}
+   catch(err){console.error(err);t.say.textContent='이미지를 만들지 못했어요. 입력값을 확인해 주세요.'}});
+  el.addEventListener('change',e=>{const k=e.target.dataset.o;if(k)setOut({[k]:e.target.value})});el.querySelectorAll('[data-o]').forEach(e=>e.value=OPT[e.dataset.o]);
+  el.querySelector('details').addEventListener('toggle',()=>preview(t))}
+ t.spec=spec;t.say.textContent='';t.el.querySelectorAll('[data-a=copy],[data-a=save]').forEach(b=>b.disabled=!spec);preview(t);
+}
+/* 테마 창: 바꾸면 바로 모든 도구의 출력에 적용된다 */
+const hasFont=f=>['monospace','serif'].some(b=>{const w=x=>{mctx.font=`40px ${x}`;return mctx.measureText('가나다 ABC mil 0123').width};return Math.abs(w(`'${f}',${b}`)-w(b))>.01});
+let thTool=null;
+function fillTheme(){const fs=document.querySelector('#theme [data-t=font]');if(![...fs.options].some(o=>o.value===TH.font))fs.add(new Option(TH.font,TH.font));
+ document.querySelectorAll('#theme [data-t]').forEach(e=>{if(e!==document.activeElement)e.value=TH[e.dataset.t]});
+ $('th-font-note').textContent=hasFont(TH.font)?'':'이 PC에 없는 글꼴이라, 있는 글꼴로 대신 그려요.';$('th-pv').innerHTML=thTool?.spec?outSVG(thTool.spec):''}
+function applyTheme(v){TH=cleanTheme(v);setOut({});fillTheme()}
+function openTheme(t){thTool=t;$('th-say').textContent='';fillTheme();$('theme').showModal()}
+$('theme').addEventListener('input',e=>{const k=e.target.dataset.t;if(k)applyTheme({...TH,[k]:e.target.value})});
+$('theme').addEventListener('focusout',()=>setTimeout(fillTheme));
+$('th-reset').onclick=()=>{applyTheme(TH0);$('th-say').textContent='기본값으로 되돌렸어요.'};
+$('th-export').onclick=()=>{saveFile(new Blob([JSON.stringify({type:'qc-theme',version:1,theme:TH},null,1)],{type:'application/json'}),'QC_테마.json');$('th-say').textContent='테마를 파일로 저장했어요.'};
+$('th-import').onclick=()=>$('th-file').click();
+$('th-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{if(f.size>1e5)throw 0;const j=JSON.parse(await f.text());if(j.type!=='qc-theme'||!j.theme)throw 0;applyTheme(j.theme);$('th-say').textContent='테마를 불러왔어요.'}
+ catch(err){$('th-say').textContent='이 도구에서 내보낸 테마 파일이 아니에요. 지금 테마는 그대로예요.'}};
+function preview(t){const d=t.el.querySelector('details');if(d.open)d.querySelector('.pv').innerHTML=t.spec?outSVG(t.spec):'<p class="hint">결과가 나오면 여기에 보여요.</p>'}
 
 const figs=a=>a.filter(Boolean).map(([k,v,h])=>`<div class="fig${h?' hi':''}"><span>${k}</span><b>${v}</b></div>`).join('');
 const GR=[[1.67,'0등급','매우 충분'],[1.33,'1등급','충분'],[1,'2등급','보통 — 관리 주의'],[.67,'3등급','부족 — 개선 필요'],[-Infinity,'4등급','매우 부족 — 공정 개선 시급']];
@@ -763,7 +981,7 @@ const grade=v=>GR.find(g=>v>=g[0]);
 function cap(){
  const c=S.cap,x=nums(c.data),lsl=num(c.lsl),usl=num(c.usl),t=num(c.tgt),n=parseInt(c.n)||1;
  const hero=$('cap-hero');hero.className='hero';
- if(x.length<2){hero.innerHTML='<div><div class="k">Cpk</div><div class="big">—</div></div><div class="v">측정값을 2개 이상 넣어 주세요.</div>';$('cap-figs').innerHTML='';$('cap-note').textContent='';hg($('cap-hist'),null);return}
+ if(x.length<2){hero.innerHTML='<div><div class="k">Cpk</div><div class="big">—</div></div><div class="v">측정값을 2개 이상 넣어 주세요.</div>';$('cap-figs').innerHTML='';$('cap-note').textContent='';paint($('cap-hist'),dHist,null);out('cap','cap-hist',null);return}
  const hl=Number.isFinite(lsl),hu=Number.isFinite(usl);
  const mu=mean(x),so=sd(x);let sw,note,grp=0;
  if(n===1){const mr=x.slice(1).map((v,i)=>Math.abs(v-x[i]));sw=mean(mr)/1.128;note='군내 σ = MR̄ / 1.128'}
@@ -782,7 +1000,9 @@ function cap(){
  $('cap-figs').innerHTML=figs([['Cp',fx(Wi.p,2),1],['Cpk',fx(Wi.k,2),1],['Pp',fx(O.p,2)],['Ppk',fx(O.k,2)],Number.isFinite(cpm)&&['Cpm',fx(cpm,2)],['평균',fx(mu,d)],['σ 군내',fx(sw,d+1)],['σ 전체',fx(so,d+1)],['예상 PPM 군내',fppm(ex(sw))],['예상 PPM 전체',fppm(ex(so))],['실측 PPM',fppm(obs)],['데이터 수',x.length],['최소',fx(Math.min(...x),d-1)],['최대',fx(Math.max(...x),d-1)]]);
  $('cap-note').textContent=note+'. 실선은 군내, 점선은 전체 표준편차 기준 정규분포입니다.';
  $('cap-ex').hidden=c.data!==EXCAP;
- hg($('cap-hist'),{x,lsl,usl,t,mu,sw,so});
+ const data={x,lsl,usl,t,mu,sw,so},kn=hl&&hu?'Cpk':hu?'Cpu':'Cpl';paint($('cap-hist'),dHist,data,270);
+ out('cap','cap-hist',{title:'공정능력 분석',note:gk&&(hl||hu)?`${kn} ${fx(Wi.k,2)} · ${gk[1]} · ${gk[2]}`:'',bad:Wi.k<1,draw:dHist,data,
+  stats:[[kn,fx(Wi.k,2)],[kn==='Cpk'?'Ppk':'P'+kn.slice(1),fx(O.k,2)],['예상 PPM',hl||hu?fppm(ex(so)):'—'],['평균',fx(mu,d)],['σ 전체',fx(so,d+1)],['데이터 수',x.length+'개']]});
 }
 
 /* 판정 규칙 */
@@ -843,7 +1063,7 @@ function cc(){
  $('cc-type').value=t;$('cc-hint').textContent=HINT[t];
  if($('cc-data').value!==S.cc.data[t])$('cc-data').value=S.cc.data[t];
  const r=ccCalc(t,S.cc.data[t]),hero=$('cc-hero');
- if(r.err){hero.className='hero bad';hero.innerHTML=`<div class="v">${r.err}</div>`;$('cc-figs').innerHTML='';$('cc-viol').innerHTML='';lc($('cc-main'),null);lc($('cc-sub'),null);return}
+ if(r.err){hero.className='hero bad';hero.innerHTML=`<div class="v">${r.err}</div>`;$('cc-figs').innerHTML='';$('cc-viol').innerHTML='';paint($('cc-main'),dLC,null);paint($('cc-sub'),dLC,null);out('cc','cc-main',null);return}
  const cs=[r.main,r.sub].filter(Boolean);cs.forEach(o=>o.flags=rules(o,o.set));
  const lab=t==='xr'||t==='xs'?'부분군':'점';
  const items=cs.flatMap(o=>[...o.flags].map(([i,rr])=>`<li><b>${o.name.replace(' 관리도','')} · ${lab} ${i+1+(o.off||0)}</b> (${fx(o.pts[i],o.d)}) — ${rr.map(k=>'규칙 '+k+': '+RN[k]).join(', ')}</li>`));
@@ -852,7 +1072,8 @@ function cc(){
  hero.innerHTML=nOut?`<div><div class="k">이상 신호</div><div class="big">${nOut}점</div></div><div class="v">관리 이탈 — 원인을 조사하세요${r.note?'<div class="k">'+r.note+'</div>':''}</div>`:`<div><div class="k">이상 신호</div><div class="big">0점</div></div><div class="v">관리 상태 — 판정 규칙에 걸린 점이 없습니다${r.note?'<div class="k">'+r.note+'</div>':''}</div>`;
  $('cc-figs').innerHTML=figs(r.figs);
  $('cc-viol').innerHTML=items.join('');
- lc($('cc-main'),r.main);$('cc-sub').style.display=r.sub?'':'none';lc($('cc-sub'),r.sub||null);
+ paint($('cc-main'),dLC,r.main,240);$('cc-sub').style.display=r.sub?'':'none';paint($('cc-sub'),dLC,r.sub||null,240);
+ out('cc','cc-main',{title:$('cc-type').selectedOptions[0].text.replace(/ \(.*/,'')+' 관리도',note:nOut?`이상 신호 ${nOut}점 — 원인 조사 필요`:'관리 상태 — 이상 신호 없음',bad:nOut>0,stats:r.figs,draw:dCC,data:{main:r.main,sub:r.sub}});
 }
 
 /* AQL */
@@ -867,13 +1088,17 @@ const CLS=[['cr','치명 결점'],['ma','중결점'],['mi','경결점']];
 $('aql-rows').innerHTML=CLS.map(([k,n])=>`<div class="row2"><label>${n} AQL<select id="aql-${k}"><option value="">미적용</option>${AQ.map(a=>`<option>${a}</option>`).join('')}</select></label><label>발견 불량수<input id="f-${k}" inputmode="numeric" placeholder="선택"></label></div>`).join('');
 function aql(){
  const a=S.aql,lot=Math.floor(num(a.lot)),hero=$('aql-hero');hero.className='hero';
- if(!(lot>=2)){hero.innerHTML='<div class="v">로트 크기를 2 이상으로 넣어 주세요.</div>';$('aql-table').innerHTML='';return}
+ if(!(lot>=2)){hero.innerHTML='<div class="v">로트 크기를 2 이상으로 넣어 주세요.</div>';$('aql-table').innerHTML='';out('aql','aql-tw',null);return}
  const r0=LT.indexOf(LV[a.level][LB.findIndex(b=>lot<=b)]),n0=SZ[r0];
  hero.innerHTML=`<div><div class="k">시료문자 ${LT[r0]}</div><div class="big">${n0>=lot?'전수':fi(n0)+'개'}</div></div><div class="v">로트 ${fi(lot)}개 · 검사수준 ${a.level} · 보통검사 1회<div class="k">${n0>=lot?'시료크기가 로트 크기 이상이므로 전수검사':'로트에서 무작위로 '+fi(n0)+'개 추출'}</div></div>`;
+ const tb=[];
  const rows=CLS.filter(([k])=>a.rows[k]).map(([k,nm])=>{const c=AQ.indexOf(a.rows[k]),p=plan(r0,c),n=SZ[p.r],full=n>=lot,f=num(a.found[k]);
   const ac=p.ac,v=Number.isFinite(f)?(f<=ac?'<span class="ok">합격</span>':'<span class="ng">불합격</span>'):'—';
+  tb.push([nm,a.rows[k],LT[p.r],full?'전수 '+fi(lot):fi(n),ac,ac+1,Number.isFinite(f)?f:'—',Number.isFinite(f)?{s:f<=ac?'합격':'불합격',c:f<=ac?'main':'bad',b:1}:'—']);
   return`<tr><td>${nm}</td><td class="n">${a.rows[k]}</td><td class="n">${LT[p.r]}${p.r!==r0?(p.r>r0?' ↓':' ↑'):''}</td><td class="n">${full?'전수 '+fi(lot):fi(n)}</td><td class="n">${ac}</td><td class="n">${ac+1}</td><td class="n">${Number.isFinite(f)?f:'—'}</td><td>${v}</td></tr>`});
  $('aql-table').innerHTML=`<thead><tr><th>결점 등급</th><th class="n">AQL</th><th class="n">시료문자</th><th class="n">시료크기</th><th class="n">Ac</th><th class="n">Re</th><th class="n">발견</th><th>판정</th></tr></thead><tbody>${rows.join('')||'<tr><td colspan="8">AQL을 하나 이상 선택하세요.</td></tr>'}</tbody>`;
+ const ng=tb.filter(r=>r[7].s==='불합격').length,jd=tb.filter(r=>r[7].s).length;
+ out('aql','aql-tw',tb.length?{title:'AQL 샘플링 검사',note:jd?(ng?`불합격 — ${tb.filter(r=>r[7].s==='불합격').map(r=>r[0]).join(', ')}`:jd===tb.length?'합격':'입력한 등급은 합격'):'',bad:ng>0,stats:[['로트 크기',fi(lot)+'개'],['시료문자',LT[r0]],['시료크기',n0>=lot?'전수':fi(n0)+'개'],['검사수준',a.level],['검사 방식','보통 1회']],draw:dTable,data:{head:['결점 등급','AQL','문자','시료크기','Ac','Re','발견','판정'],rows:tb}}:null);
 }
 
 /* 시그마 */
@@ -888,6 +1113,7 @@ function sg(){
  const L=[1,2,3,4,5,6].map(l=>({t:l+'σ',v:Qt(l-1.5)*1e6}));if(ok&&Number.isFinite(lv)&&dpmo>0)L.push({t:'현재 '+fx(lv,2)+'σ',v:dpmo,cur:1});
  L.sort((a,b)=>b.v-a.v);const w=v=>Math.max(2,(Math.log10(Math.max(v,.1))+1)/7*100);
  $('sg-ladder').innerHTML=L.map(r=>`<div class="lr${r.cur?' cur':''}"><span>${r.t}</span><i style="width:${w(r.v)}%"></i><span>${r.v<10?r.v.toFixed(1):fi(r.v)}</span></div>`).join('');
+ out('sg','sg-ladder',ok?{title:'시그마 수준',note:lv===Infinity?'결점 0 — 수준을 계산할 수 없음':`${fx(lv,2)}σ · DPMO ${fi(dpmo)}`,bad:lv<3,stats:[['시그마 수준',lv===Infinity?'∞':fx(lv,2)+'σ'],['DPMO',fi(dpmo)],['수율',fx((1-dpo)*100,3)+'%'],['DPU',fx(dpu,4)],['결점수',fi(D)],['총 기회수',fi(U*O)]],draw:dBars,data:{log:1,max:1e6,rows:L.map(r=>({k:r.t,v:r.v,s:r.v<10?r.v.toFixed(1):fi(r.v),b:r.cur,c:r.cur?'main':'sub',op:r.cur?1:.5}))}}:null);
  const t=num(s.level);$('sg-rev').textContent=Number.isFinite(t)?`${t}σ → DPMO ${(()=>{const v=Qt(t-1.5)*1e6;return v<10?v.toFixed(2):fi(v)})()} · 수율 ${(100-Qt(t-1.5)*100).toFixed(5)}%`:'';
 }
 
@@ -929,7 +1155,7 @@ S.grr=Object.assign({data:EXG,tol:'8'},S.grr);
 const K1={2:.8862,3:.5908},K2={2:.7071,3:.5231},K3={2:.7071,3:.5231,4:.4467,5:.4030,6:.3742,7:.3534,8:.3375,9:.3249,10:.3146};
 function grr(){
  const hero=$('grr-hero'),B=S.grr.data.split(/\n\s*\n/).map(rowsOf).filter(b=>b.length),k=B.length,p=B[0]?.length,r=B[0]?.[0]?.length;
- const bad=m=>{hero.className='hero bad';hero.innerHTML=`<div class="v">${m}</div>`;$('grr-figs').innerHTML='';$('grr-bars').innerHTML=''};
+ const bad=m=>{hero.className='hero bad';hero.innerHTML=`<div class="v">${m}</div>`;$('grr-figs').innerHTML='';$('grr-bars').innerHTML='';out('grr','grr-bars',null)};
  if(k<2||k>3)return bad('측정자 2–3명의 블록을 빈 줄로 나눠 넣어 주세요.');
  if(!K3[p])return bad('부품은 2–10개여야 합니다.');
  if(!K1[r])return bad('반복 측정은 2–3회여야 합니다.');
@@ -943,11 +1169,11 @@ function grr(){
  hero.innerHTML=`<div><div class="k">%GRR</div><div class="big">${fx(g,1)}%</div></div><div class="v">${vd}<div class="k">ndc ${ndc}${ndc<5?' — 5 미만이라 부품 구별력이 부족합니다':' — 부품 구별력 충분'}${EV>AV?' · 반복성(측정기) 비중이 큼':' · 재현성(측정자) 비중이 큼'}</div></div>`;
  $('grr-figs').innerHTML=figs([['반복성 EV',fx(EV,d)],['재현성 AV',fx(AV,d)],['GRR',fx(G,d),1],['부품변동 PV',fx(PV,d)],['총변동 TV',fx(TV,d)],['ndc',ndc],Number.isFinite(pt)&&['%공차',fx(pt,1)+'%'],['측정자·부품·반복',`${k} × ${p} × ${r}`]]);
  const rows=[['반복성 %EV',pc(EV)],['재현성 %AV',pc(AV)],['%GRR',g,1],['부품 %PV',pc(PV),2]];if(Number.isFinite(pt))rows.push(['%공차',pt,1]);
+ out('grr','grr-bars',{title:'측정시스템 분석 (Gage R&R)',note:`%GRR ${fx(g,1)}% · ${vd}`,bad:g>30,stats:[['%GRR',fx(g,1)+'%'],['ndc',ndc],Number.isFinite(pt)&&['%공차',fx(pt,1)+'%'],['반복성 EV',fx(EV,d)],['재현성 AV',fx(AV,d)],['측정자·부품·반복',`${k}×${p}×${r}`]],draw:dBars,data:{max:100,marks:[10,30],rows:rows.map(([n,v,f])=>({k:n,v,s:fx(v,1)+'%',b:f===1,c:f===1&&v>30?'bad':f===2?'sub':'main'}))}});
  $('grr-bars').innerHTML=rows.map(([n,v,f])=>`<div class="gr"><span>${n}</span><div class="gt${f===1&&v>30?' bad':''}"><i style="width:${Math.min(100,v)}%"></i>${f===2?'':'<s style="left:10%"></s><s style="left:30%"></s>'}</div><span>${fx(v,1)}%</span></div>`).join('');
 }
 
 /* QC 7가지 수법 */
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EXPA='스크래치 48\n치수 불량 31\n이물 17\n버(Burr) 9\n변색 6\n찍힘 4\n기타 5';
 const EXFB={head:'외관 스크래치 불량 증가',c:['신입 작업자 교육 부족\n장갑 미착용','컨베이어 가이드 마모\n지그 표면 손상','보호필름 접착력 저하\n원소재 표면 경도 편차','적재 방법 미표준화\n취급 횟수 과다','외관 한도견본 불명확\n검사 조도 부족','작업장 분진\n야간 조명 부족']};
 const EXSC='150 46.1\n155 46.8\n160 50.3\n165 46.1\n170 50.2\n175 47.4\n180 53.4\n185 52.5\n190 55.0\n195 52.6\n200 54.6\n205 54.1\n210 54.0\n215 56.0\n220 54.4\n225 56.4\n230 58.7\n235 58.3\n240 58.1\n245 62.9';
@@ -955,79 +1181,36 @@ S.pa=Object.assign({data:EXPA},S.pa);
 S.fb=Object.assign({head:EXFB.head,c:[...EXFB.c]},S.fb);
 S.sc=Object.assign({data:EXSC,xn:'경화 온도 (℃)',yn:'경도 (HRC)'},S.sc);
 
-function paDraw(svg,o){
- svg._o=o;svg._d=paDraw;if(!svg._ob){ro.observe(svg);svg._ob=1}
- const W=svg._w=svg.clientWidth;if(!W||!o){svg.innerHTML='';return}
- const it=o.items,n=it.length,L=44,R=48,T=16,bw=(W-L-R)/n,rot=bw<84,B=rot?96:40,H=260+B;
- const Y=v=>T+(1-v/o.total)*(H-T-B),Yp=p=>T+(1-p/100)*(H-T-B);
- let g=`<path d="M${L} ${H-B}H${W-R}" stroke="var(--rule)"/>`;
- tick(0,o.total,4).out.forEach(v=>g+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`);
- [0,20,40,60,80,100].forEach(p=>g+=`<text x="${W-R+6}" y="${Yp(p)+4}">${p}%</text>`);
- it.forEach((d,i)=>{const x=L+i*bw;g+=`<rect x="${x+bw*.1}" y="${Y(d.v)}" width="${bw*.8}" height="${H-B-Y(d.v)}" fill="var(--g)" opacity="${d.vital?1:.3}" rx="2"/>`;
-  g+=rot?`<text transform="translate(${x+bw/2+4} ${H-B+12}) rotate(-40)" text-anchor="end">${esc(d.k)}</text>`:`<text x="${x+bw/2}" y="${H-B+20}" text-anchor="middle">${esc(d.k)}</text>`});
- g+=`<path d="M${L} ${Yp(80)}H${W-R}" stroke="var(--bad)" stroke-dasharray="5 4"/>`;
- g+=`<path d="${it.map((d,i)=>`${i?'L':'M'}${L+i*bw+bw/2} ${Yp(d.cum)}`).join('')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
- it.forEach((d,i)=>g+=`<circle cx="${L+i*bw+bw/2}" cy="${Yp(d.cum)}" r="3.5" fill="var(--ink)"/>`);
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g;
-}
 function pareto(){
  const hero=$('pa-hero');hero.className='hero';
  const it=S.pa.data.split('\n').map(l=>l.trim().match(/^(.*?)[\s,:\t]+([+]?\d+(?:\.\d+)?)$/)).filter(Boolean).map(m=>({k:m[1].trim()||'항목',v:+m[2]})).filter(d=>d.v>0);
- if(it.length<2){hero.className='hero bad';hero.innerHTML='<div class="v">한 줄에 "항목 수량"으로 2개 이상 넣어 주세요.</div>';$('pa-table').innerHTML='';paDraw($('pa-svg'),null);return}
+ if(it.length<2){hero.className='hero bad';hero.innerHTML='<div class="v">한 줄에 "항목 수량"으로 2개 이상 넣어 주세요.</div>';$('pa-table').innerHTML='';paint($('pa-svg'),dPareto,null);out('pa','pa-svg',null);return}
  const other=d=>/^기타|^other/i.test(d.k);it.sort((a,b)=>other(a)-other(b)||b.v-a.v);
  const total=sum(it.map(d=>d.v));let c=0,vit=0;it.forEach(d=>{const before=c;c+=d.v;d.pct=100*d.v/total;d.cum=100*c/total;d.vital=before/total<.8&&!other(d);if(d.vital)vit++});
  const vs=it.filter(d=>d.vital),vp=sum(vs.map(d=>d.pct));
  hero.innerHTML=`<div><div class="k">중요한 소수</div><div class="big">${vit}개 항목</div></div><div class="v">${vs.map(d=>esc(d.k)).join(', ')}이 전체의 ${vp.toFixed(1)}%<div class="k">총 ${fi(total)}건 · 항목 ${it.length}개</div></div>`;
  $('pa-table').innerHTML=`<thead><tr><th>항목</th><th class="n">수량</th><th class="n">비율</th><th class="n">누적</th></tr></thead><tbody>${it.map(d=>`<tr><td>${d.vital?'<b>'+esc(d.k)+'</b>':esc(d.k)}</td><td class="n">${fi(d.v)}</td><td class="n">${d.pct.toFixed(1)}%</td><td class="n">${d.cum.toFixed(1)}%</td></tr>`).join('')}</tbody>`;
- paDraw($('pa-svg'),{items:it,total});
+ paint($('pa-svg'),dPareto,{items:it,total},340);
+ out('pa','pa-svg',{title:'파레토도',note:`${vs.slice(0,3).map(d=>d.k).join(', ')}${vit>3?` 외 ${vit-3}개`:''} — 전체의 ${vp.toFixed(1)}%`,stats:[['총 수량',fi(total)+'건'],['중요한 소수',vit+'개 항목'],['차지하는 비율',vp.toFixed(1)+'%'],['항목 수',it.length+'개']],draw:dPareto,data:{items:it,total}});
 }
 
-const M6S=['사람','기계','재료','방법','측정','환경'];
-function fbDraw(svg,o){
- svg._o=o;svg._d=fbDraw;if(!svg._ob){ro.observe(svg.parentElement);svg.parentElement._d=()=>fbDraw(svg,svg._o);svg._ob=1}
- const W=Math.max(900,svg.parentElement.clientWidth);svg._w=W;
- const cats=o.c.map(t=>t.split('\n').map(v=>v.trim()).filter(Boolean));
- const rh=26,mx=k=>Math.max(2,...cats.slice(k,k+3).map(a=>a.length)),hT=(mx(0)+1)*rh+20,hB=(mx(3)+1)*rh+20;
- const T=34,yS=T+hT,H=yS+hB+34,hw=180,xE=W-hw-20,us=xE-40;
- let g=`<path d="M20 ${yS}H${xE}" stroke="var(--ink)" stroke-width="3.5"/><path d="M${xE} ${yS-10}l14 10-14 10z" fill="var(--ink)"/>`;
- const head=o.head||'문제를 적으세요',lines=[];for(let i=0;i<head.length&&lines.length<4;i+=11)lines.push(head.slice(i,i+11));
- g+=`<rect x="${W-hw-4}" y="${yS-52}" width="${hw-8}" height="104" rx="10" fill="var(--g)"/>`;
- lines.forEach((l,i)=>g+=`<text x="${W-hw/2-8}" y="${yS+(i-(lines.length-1)/2)*22+6}" text-anchor="middle" style="fill:var(--gi);font:600 17px 'Noto Sans KR',sans-serif">${esc(l)}</text>`);
- cats.forEach((it,i)=>{const top=i<3,col=i%3,xe=40+us*(col+.95)/3,h=top?hT:hB,xs=xe-h*.5,ys=top?yS-h:yS+h;
-  g+=`<path d="M${xs} ${ys}L${xe} ${yS}" stroke="var(--ink)" stroke-opacity=".7" stroke-width="2.2"/>`;
-  g+=`<text x="${xs}" y="${top?ys-10:ys+20}" text-anchor="middle" style="fill:var(--g);font:600 16px 'Noto Sans KR',sans-serif">${M6S[i]}</text>`;
-  it.forEach((c,j)=>{const t=top?(j+1)/(it.length+1):1-(j+1)/(it.length+1),px=xs+(xe-xs)*t,py=ys+(yS-ys)*t;
-   g+=`<path d="M${px-10} ${py}H${px}" stroke="var(--g)" stroke-width="2"/><text x="${px-14}" y="${py+5}" text-anchor="end" style="fill:var(--ink);font-size:14px">${esc(c)}</text>`})});
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=g;
+function fish(){
+ const c=fbCats(S.fb).map(a=>a.length),rows=Math.max(2,...c.slice(0,3))+Math.max(2,...c.slice(3));
+ paint($('fb-svg'),dFish,S.fb,rows*26+160,900);
+ out('fb','fb-wrap',{title:'특성요인도',draw:dFish,data:S.fb});
 }
-const fish=()=>fbDraw($('fb-svg'),S.fb);
 
-function scDraw(svg,o){
- svg._o=o;svg._d=scDraw;if(!svg._ob){ro.observe(svg);svg._ob=1}
- const W=svg._w=svg.clientWidth;if(!W||!o){svg.innerHTML='';return}
- const H=320,L=54,R=14,T=14,B=50,{x,y,a,b}=o;
- const pad=(lo,hi)=>{const p=(hi-lo)*.06||1;return[lo-p,hi+p]};
- const [x0,x1]=pad(Math.min(...x),Math.max(...x)),[y0,y1]=pad(Math.min(...y),Math.max(...y));
- const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
- let g=`<path d="M${L} ${T}V${H-B}H${W-R}" fill="none" stroke="var(--rule)"/>`;
- const tx=tick(x0,x1,Math.max(3,Math.floor(W/110))),ty=tick(y0,y1,5);
- tx.out.forEach(v=>g+=`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${v.toFixed(tx.d)}</text>`);
- ty.out.forEach(v=>g+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(ty.d)}</text>`);
- g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${esc(o.xn)}</text><text x="${L+6}" y="${T+12}" style="fill:var(--ink);font-weight:600">${esc(o.yn)}</text>`;
- g+=`<path d="M${X(x0)} ${Y(a+b*x0)}L${X(x1)} ${Y(a+b*x1)}" stroke="var(--g)" stroke-width="2.5"/>`;
- x.forEach((v,i)=>g+=`<circle cx="${X(v)}" cy="${Y(y[i])}" r="4.5" fill="var(--ink)" opacity=".85"/>`);
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g;
-}
 function scatter(){
  const hero=$('sc-hero'),p=rowsOf(S.sc.data).filter(r=>r.length>=2),x=p.map(r=>r[0]),y=p.map(r=>r[1]);hero.className='hero';
- if(p.length<3){hero.className='hero bad';hero.innerHTML='<div class="v">한 줄에 "X Y"로 3쌍 이상 넣어 주세요.</div>';$('sc-figs').innerHTML='';scDraw($('sc-svg'),null);return}
+ if(p.length<3){hero.className='hero bad';hero.innerHTML='<div class="v">한 줄에 "X Y"로 3쌍 이상 넣어 주세요.</div>';$('sc-figs').innerHTML='';paint($('sc-svg'),dScatter,null);out('sc','sc-svg',null);return}
  const mx=mean(x),my=mean(y),sxy=sum(x.map((v,i)=>(v-mx)*(y[i]-my))),sxx=sum(x.map(v=>(v-mx)**2)),syy=sum(y.map(v=>(v-my)**2));
  const r=sxy/Math.sqrt(sxx*syy),b=sxy/sxx,a=my-b*mx,ar=Math.abs(r);
  const str=!Number.isFinite(r)?'계산 불가 (값이 모두 같음)':ar>=.7?'강한':ar>=.4?'중간 정도의':ar>=.2?'약한':'거의 없는';
  const dir=r>0?'양(+)의 상관 — X가 커지면 Y도 커짐':'음(−)의 상관 — X가 커지면 Y는 작아짐';
  hero.innerHTML=`<div><div class="k">상관계수 r</div><div class="big">${fx(r,3)}</div></div><div class="v">${ar<.2?'상관이 거의 없습니다':str+' '+dir}<div class="k">상관은 인과가 아닙니다. 층별·실험으로 확인하세요.</div></div>`;
  $('sc-figs').innerHTML=figs([['R²',fx(r*r,3),1],['기울기',fx(b,4)],['절편',fx(a,3)],['데이터 쌍',p.length]])+`<div class="fig" style="grid-column:1/-1"><span>회귀식</span><b>Y = ${fx(a,3)} ${b<0?'−':'+'} ${fx(Math.abs(b),4)} X</b></div>`;
- scDraw($('sc-svg'),{x,y,a,b,xn:S.sc.xn||'X',yn:S.sc.yn||'Y'});
+ const data={x,y,a,b,xn:S.sc.xn||'X',yn:S.sc.yn||'Y'};paint($('sc-svg'),dScatter,data,330);
+ out('sc','sc-svg',{title:'산점도',note:!Number.isFinite(r)?str:ar<.2?'상관이 거의 없음':str+' '+dir,stats:[['상관계수 r',fx(r,3)],['R²',fx(r*r,3)],['기울기',fx(b,4)],['데이터 쌍',p.length+'개'],['절편',fx(a,3)]],draw:dScatter,data});
 }
 
 /* 체크시트 */
@@ -1043,6 +1226,8 @@ function csheet(focus){
  $('cs-table').classList.toggle('minus',csMinus);
  const mi=rs.indexOf(Math.max(...rs)),mc=cs2.indexOf(Math.max(...cs2));
  $('cs-sum').textContent=T?`총 ${T}건 · 가장 많은 유형 ${rows[mi]} ${rs[mi]}건 (${(100*rs[mi]/T).toFixed(1)}%) · 가장 많은 칸 ${cols[mc]} ${cs2[mc]}건`:'아직 센 것이 없어요. 칸을 눌러 세기 시작하세요.';
+ out('cs','cs-sum',rows.length&&cols.length?{title:S.cs.title||'체크시트',note:T?`가장 많은 유형: ${rows[mi]} ${rs[mi]}건 (${(100*rs[mi]/T).toFixed(1)}%)`:'',stats:T?[['총 건수',T+'건'],['가장 많은 유형',rows[mi]],['가장 많은 칸',`${cols[mc]} ${cs2[mc]}건`]]:[],draw:dTable,
+  data:{head:['불량 유형',...cols,'합계'],rows:rows.map((r,i)=>[r,...cols.map(c=>csv(r,c)||'·'),{s:rs[i],b:1,c:T&&i===mi?'main':'ink'}]),foot:['합계',...cs2,T]}}:null);
  $('cs-ex').hidden=!S.cs.ex;$('cs-undo').disabled=!csUndo.length;
  if(focus)$('cs-table').querySelector(`button[data-r="${focus[0]}"][data-c="${focus[1]}"]`)?.focus();
 }
@@ -1057,7 +1242,7 @@ $('cs-pareto').onclick=()=>{const t=S.cs.rows.map(r=>[r,sum(S.cs.cols.map(c=>csv
  if(!t){$('cs-sum').textContent='보낼 데이터가 없어요. 먼저 칸을 눌러 세어 주세요.';return}
  S.pa.data=t;$('pa-data').value=t;save();pareto();location.hash='#pareto'};
 const lines=v=>[...new Set(v.split(/[\n,]/).map(x=>x.trim()).filter(Boolean))];
-$('cs-title').value=S.cs.title||'';$('cs-title').addEventListener('input',e=>{S.cs.title=e.target.value;save()});
+$('cs-title').value=S.cs.title||'';$('cs-title').addEventListener('input',e=>{S.cs.title=e.target.value;save();csheet()});
 $('cs-rows').value=S.cs.rows.join('\n');$('cs-cols').value=S.cs.cols.join('\n');
 $('cs-rows').addEventListener('input',e=>{S.cs.rows=lines(e.target.value);csUndo=[];save();csheet()});
 $('cs-cols').addEventListener('input',e=>{S.cs.cols=lines(e.target.value);csUndo=[];save();csheet()});
